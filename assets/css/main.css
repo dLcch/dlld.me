@@ -1,4 +1,4 @@
-/* dlld.me — v0.1
+/* dlld.me — v0.2
    Direção "ficha técnica". Paleta e tipografia documentadas em docs/branding.md. */
 
 :root {
@@ -61,9 +61,12 @@ img { max-width: 100%; }
   border-bottom: 0;
 }
 
-/* O slot de navegação existe desde a v0.1, vazio.
-   Quando houver mais de uma seção, os links entram aqui. */
-.site-nav { display: flex; gap: 22px; font-size: 12px; color: var(--ink-label); }
+/* Navegação: existe desde a v0.2, quando o site ganhou a segunda página.
+   A página atual vai em tinta escura com sublinhado; as outras, em cinza. */
+.site-nav { display: flex; gap: 26px; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; }
+.site-nav a { color: var(--ink-muted); border-bottom: 1px solid transparent; padding-bottom: 2px; }
+.site-nav a:hover { color: var(--accent); border-bottom-color: transparent; }
+.site-nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--ink); }
 
 /* Corpo */
 
@@ -172,6 +175,87 @@ img { max-width: 100%; }
 
 .version { color: var(--accent); font-weight: 500; }
 
+/* Página Trabalho — v0.2 */
+
+/* Abertura sem foto: só texto, em coluna */
+.intro--text { flex-direction: column; gap: 22px; max-width: 640px; }
+.intro--text .lede { max-width: none; }
+
+.body {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--ink-body);
+  text-wrap: pretty;
+}
+
+/* Seção em linha de ficha: régua no topo, rótulo à esquerda na mesma
+   coluna de 220px da ficha do Perfil, conteúdo à direita. */
+.sheet {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 16px;
+  border-top: 1px solid var(--rule);
+  padding-top: 22px;
+}
+
+.sheet__label {
+  margin: 0;
+  padding-top: 6px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-label);
+}
+
+.sheet__body { max-width: 620px; }
+
+/* Corpo de texto corrido */
+.prose {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--ink-body);
+}
+
+.prose p { margin: 0; text-wrap: pretty; }
+
+.prose__link { padding-top: 4px; font-family: var(--mono); font-size: 13px; line-height: 1.6; }
+
+/* Trajetória: uma entrada por fase */
+.entries { display: flex; flex-direction: column; gap: 44px; }
+
+.entry { display: flex; flex-direction: column; gap: 14px; }
+
+.entry__period {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.entry__title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+/* Links */
+.links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; font-size: 13px; line-height: 1.6; }
+.links__sep { color: #ccc5ba; }
+
 /* Telas estreitas */
 
 @media (max-width: 720px) {
@@ -197,8 +281,54 @@ img { max-width: 100%; }
   .facts dd { font-size: 13.5px; }
 
   .site-footer { margin-top: 40px; padding-block: 24px; font-size: 11px; }
+
+  .intro--text { flex-direction: column; gap: 18px; }
+  .body { font-size: 16.5px; }
+
+  .sheet { display: flex; flex-direction: column; gap: 18px; padding-top: 18px; }
+  .sheet__label { padding-top: 0; font-size: 10.5px; letter-spacing: 0.14em; }
+  .prose { font-size: 16.5px; }
+  .entries { gap: 36px; }
+  .entry__title { font-size: 23px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* Impressão — a página Trabalho é o currículo; "salvar como PDF" tem que
+   sair limpo. Vale para as duas páginas. */
+@media print {
+  @page { margin: 18mm 20mm; }
+
+  :root { --gutter: 0px; --maxw: none; }
+
+  body { background: #fff; color: #000; font-size: 11pt; }
+
+  .site-header { padding-block: 0 12pt; }
+  .site-nav { display: none; }
+
+  .page { padding-top: 24pt; }
+  .page > .wrap { gap: 28pt; }
+
+  .name { font-size: 26pt; }
+  .lede, .body, .prose { font-size: 12pt; line-height: 1.5; color: #222; }
+  .entry__title { font-size: 16pt; }
+
+  /* Grid não fragmenta bem entre páginas: em papel, o rótulo fica em cima */
+  .sheet { display: block; padding-top: 12pt; border-top-color: #bbb; }
+  .sheet__label { padding-top: 0; margin-bottom: 10pt; }
+  .sheet__body { max-width: none; }
+  .entries { gap: 20pt; }
+  .prose p { break-inside: avoid-page; }
+  .entry__title, .entry__period, .sheet__label { break-after: avoid-page; }
+
+  .portrait img { width: 140px; height: 140px; }
+  .facts__row { padding: 8pt 0; }
+
+  a { color: #000; border-bottom: 0; }
+  .links a::after, .prose__link a::after { content: " (" attr(href) ")"; font-family: var(--mono); font-size: 9pt; color: #555; }
+  .links__sep { display: none; }
+
+  .site-footer { margin-top: 28pt; padding: 12pt 0 0; font-size: 9pt; color: #555; }
 }

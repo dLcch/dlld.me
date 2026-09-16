@@ -22,6 +22,25 @@ jobs:
         with:
           fetch-depth: 0
 
+      # Só o que vai pro ar entra no artefato: as páginas, os assets e o CNAME.
+      # content/, docs/, design/ e o resto são matéria-prima e ficam de fora.
+      - name: Montar o site
+        run: |
+          rm -rf _site
+          mkdir -p _site
+          cp CNAME _site/
+          cp -R assets _site/assets
+          find . -name '*.html' \
+            -not -path './_site/*' -not -path './.git/*' \
+            -not -path './design/*' -not -path './docs/*' \
+            -not -path './content/*' -not -path './media/*' \
+            -not -path './node_modules/*' \
+          | while read -r f; do
+              mkdir -p "_site/$(dirname "$f")"
+              cp "$f" "_site/$f"
+            done
+          echo "Páginas:"; find _site -name '*.html' | sort
+
       - name: Injetar data da última atualização
         run: |
           TS=$(git log -1 --format=%ct)
@@ -32,13 +51,16 @@ jobs:
           ISO=$(TZ=America/Sao_Paulo date -u -d "@$TS" +%Y-%m-%d)
           DATA="$DIA de ${MESES[$((MES_NUM-1))]} de $ANO"
           echo "Data de atualização: $DATA"
-          sed -i "s/{{UPDATED_AT}}/$DATA/g; s/{{UPDATED_AT_ISO}}/$ISO/g; s/{{YEAR}}/$ANO/g" index.html
-          grep -q "{{" index.html && { echo "Placeholder não substituído:"; grep -o "{{[A-Z_]*}}" index.html; exit 1; } || true
+          find _site -name '*.html' -print0 \
+            | xargs -0 sed -i "s/{{UPDATED_AT}}/$DATA/g; s/{{UPDATED_AT_ISO}}/$ISO/g; s/{{YEAR}}/$ANO/g"
+          if grep -rl "{{" _site --include='*.html'; then
+            echo "Placeholder não substituído:"; grep -rno "{{[A-Z_]*}}" _site --include='*.html'; exit 1
+          fi
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
 
   deploy:
     needs: build

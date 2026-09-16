@@ -1,10 +1,70 @@
 {
-  "artboards": [
-    { "file": "Main.dc.html", "title": "dlld.me — desktop", "x": 0, "y": 0, "w": 960, "h": 900 },
-    { "file": "Mobile.dc.html", "title": "dlld.me — celular", "x": 1080, "y": 0, "w": 390, "h": 940 }
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-09-16T17:13:50Z"
+  },
+  "title": "Site dlld.me",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "Main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 960,
+      "h": 900,
+      "title": "Perfil — desktop"
+    },
+    "Mobile.dc.html": {
+      "x": 1040,
+      "y": 0,
+      "w": 390,
+      "h": 940,
+      "title": "Perfil — celular"
+    },
+    "Trabalho.dc.html": {
+      "x": 0,
+      "y": 1060,
+      "w": 960,
+      "h": 3200,
+      "title": "Trabalho — desktop"
+    },
+    "TrabalhoMobile.dc.html": {
+      "x": 1040,
+      "y": 1060,
+      "w": 390,
+      "h": 4100,
+      "title": "Trabalho — celular"
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Mobile.dc.html",
+    "Trabalho.dc.html",
+    "TrabalhoMobile.dc.html"
   ],
-  "annotations": [
-    { "id": "nota-v01", "x": 0, "y": -130, "w": 600, "text": "v0.1 — direção B, ficha técnica.\nMesma página em duas larguras. A data e o número de versão no rodapé são gerados na publicação." }
-  ],
-  "launch": { "view": "canvas" }
+  "notes": {
+    "titulo-v02": {
+      "kind": "title1",
+      "x": 0,
+      "y": -300,
+      "text": "dlld.me — v0.2",
+      "maxW": 1430
+    },
+    "nota-v02": {
+      "x": 1520,
+      "y": 0,
+      "w": 360,
+      "text": "v0.2 — a navegação passa a existir (Perfil · Trabalho) nas duas páginas.\n\nTrabalho: abertura, \"Hoje\" e \"Como cheguei aqui\" em três entradas, mais Links. Copy é a de content/trabalho.md; os rótulos de seção seguem a ficha da v0.1.\n\nA data e o número de versão do rodapé são gerados na publicação."
+    },
+    "nota-alturas": {
+      "x": 1520,
+      "y": 1060,
+      "w": 360,
+      "text": "As alturas dos artboards de Trabalho são estimadas para o texto caber inteiro; se sobrar espaço antes do rodapé, é só encurtar o frame."
+    }
+  },
+  "designSystems": []
 }

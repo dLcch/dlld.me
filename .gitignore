@@ -3,3 +3,4 @@ media/
 *.psd
 *.sketch
 node_modules/
+_site/
