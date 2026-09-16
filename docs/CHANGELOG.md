@@ -14,7 +14,7 @@ Changelog público, em <https://dlld.me/changelog/>.
 - Página `/changelog/`: o histórico de versões — esta aqui
 - A versão no rodapé de todas as páginas virou link para ele
 - A página é gerada no deploy a partir do markdown do repositório — o
-  primeiro trecho da tubulação que vai servir os Escritos
+  primeiro trecho da tubulação que vai servir o Blog
 
 ## v0.2 — 16 de setembro de 2026
 

@@ -98,7 +98,7 @@ O que a v0.3 mudou fora da página nova:
   e tira as pastas de matéria-prima. Uma sobra de sessão na pasta, ou um
   `_site/` antigo, não entra mais por acidente
 
-O que o piloto de markdown → HTML deixou decidido para Escritos:
+O que o piloto de markdown → HTML deixou decidido para o Blog:
 
 - Conversão com o pacote `markdown` do Python (pinado no workflow); sem
   gerador estático, sem config, sem `node_modules`
@@ -108,7 +108,7 @@ O que o piloto de markdown → HTML deixou decidido para Escritos:
   no `bin/build` faz isso — não um dialeto de markdown
 - Um template por página gerada. Generalizar (template comum, front
   matter, índice de textos) fica para quando houver a segunda página
-  gerada, que é Escritos
+  gerada, que é o Blog
 
 Artboard da página no canvas "Site dlld.me": ainda não existe. A página
 foi direto para o HTML porque só usa vocabulário que a Trabalho já tinha;
@@ -122,7 +122,8 @@ o artboard entra depois, como registro.
 
 ## Previsto
 
-- Escritos — a tubulação markdown → HTML existe desde a v0.3 (`bin/build`);
+- Blog — textos que eu escrever, cada um com sua data e seu endereço, listados
+  numa página. A tubulação markdown → HTML existe desde a v0.3 (`bin/build`);
   falta generalizar o template e decidir o índice dos textos
 - Stack e ferramentas — não como seção própria (vira inventário); a stack
   aparece dentro da prosa de "Hoje"
@@ -184,14 +185,15 @@ O registro A do WebsiteBuilder da GoDaddy foi removido. Os registros NS, SOA,
 | 2026-09-16 | Área profissional em página própria (`/trabalho/`), não em seção da home | A home segue misturando pessoal e profissional; a aba se estende sem virar LinkedIn |
 | 2026-09-16 | Trajetória em narrativa, não em tabela empresa-cargo-período | Cargo em linha de tabela vira inventário e mede o que não tem (diploma); a narrativa é a credencial |
 | 2026-09-16 | Sem currículo para download | PDF à mão vira duas fontes de verdade que divergem; currículo é o documento mais "de molde" que existe; carrega dados que o site escolheu não expor |
-| 2026-09-16 | O capítulo Professor Noslen termina em uma linha ("Em 2022, vendi minha participação") | O site não é lugar de acertar contas; detalhe do conflito rouba a atenção do que foi construído e abre flanco jurídico. A versão completa, se vier, é texto de Escritos |
+| 2026-09-16 | O capítulo Professor Noslen termina em uma linha ("Em 2022, vendi minha participação") | O site não é lugar de acertar contas; detalhe do conflito rouba a atenção do que foi construído e abre flanco jurídico. A versão completa, se vier, é texto do Blog |
 | 2026-09-16 | Nomes de terceiros permitidos: Noslen e o canal, sócios da RDR (Renan e Rosa), Fernanda como origem do Dr Paws | O nome do canal é público e verificável; sem ele o case perde força. Play9 e Olé foram autorizadas, mas a copy final não as cita |
 | 2026-09-16 | Na trajetória, só datas confirmadas; sem anos deduzidos de idade nem ranking do canal | Dado deduzido publicado vira erro com assinatura; "o maior do segmento" sem apuração é afirmação que alguém vai conferir |
 | 2026-09-16 | Changelog com seção "Em andamento" no topo; entrada datada só no commit que publica | O rodapé espelha a primeira entrada datada; datar antes de ir ao ar quebra isso. O changelog vai ser público, então cada entrada já é escrita para o visitante |
 | 2026-09-16 | Changelog em página própria (`/changelog/`), ligada só pelo rodapé | É sobre a página, não sobre mim: na navegação viraria uma seção como Perfil e Trabalho. A versão no rodapé já é onde se pergunta "o que mudou?" |
-| 2026-09-16 | A página é gerada no deploy a partir do markdown — não HTML commitado, nem escrito à mão | Uma fonte da verdade. HTML gerado dentro do repositório fica defasado quando se esquece de rodar o script; à mão, a duplicação cresce a cada versão e não pilota nada para Escritos |
+| 2026-09-16 | A página é gerada no deploy a partir do markdown — não HTML commitado, nem escrito à mão | Uma fonte da verdade. HTML gerado dentro do repositório fica defasado quando se esquece de rodar o script; à mão, a duplicação cresce a cada versão e não pilota nada para o Blog |
 | 2026-09-16 | O build é um script (`bin/build`), não um gerador estático | "Sem build de framework" continua valendo: nada de gerador, config ou `node_modules`. Um script legível que faz três coisas; o workflow já transformava HTML (a data), isso só dá nome e lugar ao passo |
 | 2026-09-16 | Versão do rodapé lida do changelog pelo build | "Rodapé e changelog têm que bater" era regra de disciplina, com um passo manual em cada HTML; agora é impossível divergir |
 | 2026-09-16 | Changelog direto para o HTML, sem artboard antes | A página só usa vocabulário que a Trabalho já tinha; o render local substitui a rodada de design. O artboard entra no canvas depois, como registro |
-| 2026-09-16 | Um template por página gerada | Generalizar antes de existir a segunda página gerada é adivinhar; Escritos decide o template comum |
+| 2026-09-16 | Um template por página gerada | Generalizar antes de existir a segunda página gerada é adivinhar; o Blog decide o template comum |
+| 2026-09-16 | A seção de textos se chama Blog, não "Escritos" | "Escritos" não dizia o que a seção é — nem para o dono do site. Blog é a palavra que todo mundo entende; o molde que ela sugere (ritmo, feed) não muda o critério do que entra, que continua sendo "vale ser público?" |
 | 2026-09-16 | O build lista as páginas com `git ls-files`, e só então tira as pastas de matéria-prima | O `find` pegava qualquer `.html` que estivesse na pasta (sobras de sessão, `_site/` antigo); o `.gitignore` já diz o que não é do site. Publicado = versionado |
