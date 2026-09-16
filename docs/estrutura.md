@@ -64,15 +64,66 @@ como registro do que existe, não como pendência.
 
 Processo usado: copy em `content/` → artboard no Claude Design → HTML.
 
+### Changelog (v0.3)
+Terceira página, em `/changelog/`: o histórico de versões, público. A
+fonte é `docs/CHANGELOG.md`; o HTML é gerado no deploy — não existe
+`changelog/index.html` no repositório.
+
+Chega-se a ele pelo rodapé: a versão (`v0.3`) é link em todas as páginas.
+Não entra na navegação — o changelog é sobre a página, não sobre mim;
+Perfil e Trabalho continuam sendo as seções.
+
+Cada versão é uma linha de ficha: o número da versão no rótulo à esquerda
+(a mesma coluna de 220px), e à direita a data, a frase que resume a versão
+e os itens. A seção "Em andamento", se estiver no arquivo no momento de um
+push, aparece no ar do mesmo jeito, sem data — é honesto e não custa nada.
+
+O que a v0.3 mudou fora da página nova:
+
+- Existe um passo de build: `bin/build` monta o `_site/` (o que o workflow
+  fazia inline), gera as páginas que nascem de markdown e injeta versão e
+  data nos HTML. O workflow só chama o script; na máquina ele roda igual,
+  para conferir antes do push
+- A versão do rodapé deixa de ser escrita à mão: o build lê a primeira
+  entrada datada do `CHANGELOG.md` e injeta `{{VERSION}}` em todas as
+  páginas. Rodapé e changelog batem por construção
+- A versão do rodapé é link para `/changelog/`
+- As regras de escrita do changelog saíram do arquivo (foram para o
+  README), para que o arquivo seja só o que vai ao ar. Comentários HTML
+  no markdown são descartados pelo build — servem para notas de produção
+- O esqueleto da página fica em `templates/changelog.html`: um template
+  por página gerada, por enquanto
+- Vai pro ar o que o git conhece: o build lista as páginas com
+  `git ls-files` (versionadas ou ainda não adicionadas, mas não ignoradas)
+  e tira as pastas de matéria-prima. Uma sobra de sessão na pasta, ou um
+  `_site/` antigo, não entra mais por acidente
+
+O que o piloto de markdown → HTML deixou decidido para Escritos:
+
+- Conversão com o pacote `markdown` do Python (pinado no workflow); sem
+  gerador estático, sem config, sem `node_modules`
+- O markdown genérico vira prosa (`.prose`); a forma da página é do
+  template e do CSS. Quando a forma pede estrutura que o markdown não dá
+  (agrupar cada versão numa linha de ficha), um passo específico e nomeado
+  no `bin/build` faz isso — não um dialeto de markdown
+- Um template por página gerada. Generalizar (template comum, front
+  matter, índice de textos) fica para quando houver a segunda página
+  gerada, que é Escritos
+
+Artboard da página no canvas "Site dlld.me": ainda não existe. A página
+foi direto para o HTML porque só usa vocabulário que a Trabalho já tinha;
+o artboard entra depois, como registro.
+
 ### Rodapé
-- Versão da página (ex.: `v0.2`)
+- Versão da página (ex.: `v0.3`) — lida do `CHANGELOG.md` pelo build; é
+  link para `/changelog/`
 - "atualizada em {data}" — gerada automaticamente a partir do último commit
 - `© {ano} Diego Domingues`
 
 ## Previsto
 
-- Escritos — exige decidir como markdown vira página sem framework; mexe na
-  decisão "site estático sem build" e merece uma versão só dela
+- Escritos — a tubulação markdown → HTML existe desde a v0.3 (`bin/build`);
+  falta generalizar o template e decidir o índice dos textos
 - Stack e ferramentas — não como seção própria (vira inventário); a stack
   aparece dentro da prosa de "Hoje"
 - PDF gerado pelo CI a partir da página, se algum dia um processo exigir
@@ -82,8 +133,10 @@ Processo usado: copy em `content/` → artboard no Claude Design → HTML.
 
 - Repositório: https://github.com/dLcch/dlld.me
 - Publicação: GitHub Pages, origem "GitHub Actions" (necessária para a data
-  automática do rodapé). O workflow monta `_site/` só com as páginas,
-  `assets/` e `CNAME`; `content/`, `docs/`, `design/` e `media/` não sobem
+  e a versão automáticas do rodapé). O workflow roda `bin/build`, que monta
+  `_site/` só com as páginas, as páginas geradas de markdown, `assets/` e
+  `CNAME`; `content/`, `docs/`, `design/`, `templates/` e `media/` não sobem
+- O build precisa de `python3` (3.9+), `git` e do pacote `markdown`
 - Endereço: https://dlld.me (www redireciona para o domínio limpo)
 - Endereço alternativo: https://dlcch.github.io/dlld.me/
 - Domínio: dlld.me, registrado e com DNS na GoDaddy
@@ -135,3 +188,10 @@ O registro A do WebsiteBuilder da GoDaddy foi removido. Os registros NS, SOA,
 | 2026-09-16 | Nomes de terceiros permitidos: Noslen e o canal, sócios da RDR (Renan e Rosa), Fernanda como origem do Dr Paws | O nome do canal é público e verificável; sem ele o case perde força. Play9 e Olé foram autorizadas, mas a copy final não as cita |
 | 2026-09-16 | Na trajetória, só datas confirmadas; sem anos deduzidos de idade nem ranking do canal | Dado deduzido publicado vira erro com assinatura; "o maior do segmento" sem apuração é afirmação que alguém vai conferir |
 | 2026-09-16 | Changelog com seção "Em andamento" no topo; entrada datada só no commit que publica | O rodapé espelha a primeira entrada datada; datar antes de ir ao ar quebra isso. O changelog vai ser público, então cada entrada já é escrita para o visitante |
+| 2026-09-16 | Changelog em página própria (`/changelog/`), ligada só pelo rodapé | É sobre a página, não sobre mim: na navegação viraria uma seção como Perfil e Trabalho. A versão no rodapé já é onde se pergunta "o que mudou?" |
+| 2026-09-16 | A página é gerada no deploy a partir do markdown — não HTML commitado, nem escrito à mão | Uma fonte da verdade. HTML gerado dentro do repositório fica defasado quando se esquece de rodar o script; à mão, a duplicação cresce a cada versão e não pilota nada para Escritos |
+| 2026-09-16 | O build é um script (`bin/build`), não um gerador estático | "Sem build de framework" continua valendo: nada de gerador, config ou `node_modules`. Um script legível que faz três coisas; o workflow já transformava HTML (a data), isso só dá nome e lugar ao passo |
+| 2026-09-16 | Versão do rodapé lida do changelog pelo build | "Rodapé e changelog têm que bater" era regra de disciplina, com um passo manual em cada HTML; agora é impossível divergir |
+| 2026-09-16 | Changelog direto para o HTML, sem artboard antes | A página só usa vocabulário que a Trabalho já tinha; o render local substitui a rodada de design. O artboard entra no canvas depois, como registro |
+| 2026-09-16 | Um template por página gerada | Generalizar antes de existir a segunda página gerada é adivinhar; Escritos decide o template comum |
+| 2026-09-16 | O build lista as páginas com `git ls-files`, e só então tira as pastas de matéria-prima | O `find` pegava qualquer `.html` que estivesse na pasta (sobras de sessão, `_site/` antigo); o `.gitignore` já diz o que não é do site. Publicado = versionado |

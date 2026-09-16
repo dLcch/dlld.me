@@ -1,4 +1,4 @@
-/* dlld.me — v0.2
+/* dlld.me — v0.3
    Direção "ficha técnica". Paleta e tipografia documentadas em docs/branding.md. */
 
 :root {
@@ -167,13 +167,16 @@ img { max-width: 100%; }
   gap: 8px;
 }
 
-.site-footer span + span::before {
+.site-footer .wrap > * + *::before {
   content: "·";
   margin-right: 8px;
   color: #ccc5ba;
 }
 
+/* A versão é link para o changelog desde a v0.3. Na própria página do
+   changelog ela fica sem sublinhado: é onde já se está. */
 .version { color: var(--accent); font-weight: 500; }
+.version[aria-current="page"] { border-bottom-color: transparent; }
 
 /* Página Trabalho — v0.2 */
 
@@ -256,6 +259,40 @@ img { max-width: 100%; }
 .links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; font-size: 13px; line-height: 1.6; }
 .links__sep { color: #ccc5ba; }
 
+/* Página Changelog — v0.3 */
+
+/* Cada versão é uma linha de ficha (.sheet) com a versão no rótulo. O HTML
+   vem de docs/CHANGELOG.md, montado por bin/build. */
+.release .sheet__body { display: flex; flex-direction: column; gap: 14px; }
+
+.sheet__label.release__version {
+  padding-top: 0;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: none;
+  color: var(--accent);
+}
+
+.release__date {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.6;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+/* A frase que resume a versão é o primeiro parágrafo: maior e em tinta */
+.release .prose > p:first-child { font-size: 19px; line-height: 1.5; color: var(--ink); }
+
+/* Listas em prosa: marcador em travessão, na cor dos rótulos */
+.prose ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.prose li { position: relative; padding-left: 24px; text-wrap: pretty; }
+.prose li::before { content: "–"; position: absolute; left: 0; font-family: var(--mono); color: var(--ink-label); }
+
+.prose code { font-family: var(--mono); font-size: 0.82em; color: var(--ink-value); }
+
 /* Telas estreitas */
 
 @media (max-width: 720px) {
@@ -287,7 +324,9 @@ img { max-width: 100%; }
 
   .sheet { display: flex; flex-direction: column; gap: 18px; padding-top: 18px; }
   .sheet__label { padding-top: 0; font-size: 10.5px; letter-spacing: 0.14em; }
+  .sheet__label.release__version { padding-top: 0; }
   .prose { font-size: 16.5px; }
+  .release .prose > p:first-child { font-size: 18px; }
   .entries { gap: 36px; }
   .entry__title { font-size: 23px; }
 }
@@ -314,6 +353,7 @@ img { max-width: 100%; }
   .name { font-size: 26pt; }
   .lede, .body, .prose { font-size: 12pt; line-height: 1.5; color: #222; }
   .entry__title { font-size: 16pt; }
+  .release .prose > p:first-child { font-size: 13pt; }
 
   /* Grid não fragmenta bem entre páginas: em papel, o rótulo fica em cima */
   .sheet { display: block; padding-top: 12pt; border-top-color: #bbb; }

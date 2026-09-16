@@ -4,3 +4,6 @@ media/
 *.sketch
 node_modules/
 _site/
+
+# Pasta que o app do Claude cria na raiz durante as sessões; não é do site.
+Claude outputs/

@@ -1,27 +1,24 @@
+<!-- Este arquivo vira a página https://dlld.me/changelog/ no deploy
+     (bin/build). Tudo o que está aqui é público — menos comentários como
+     este, que o build descarta. Regras de escrita: README.md, seção
+     "Ao mudar de versão". -->
+
 # Changelog
 
-Histórico de versões da página. Este arquivo vai virar público em algum
-ponto — escreva cada entrada como se já fosse.
+O que mudou por aqui, versão a versão. A versão do rodapé é sempre a mais recente desta lista.
 
-## Regras
+## v0.3 — 16 de setembro de 2026
 
-- A versão exibida no rodapé do site corresponde sempre à **primeira
-  entrada datada** desta lista.
-- A seção **Em andamento** fica no topo e descreve a próxima versão
-  enquanto ela está sendo feita. Ela nunca tem data. No commit que
-  publica, ela vira `## vX.Y — {data}`, fica só o que de fato foi ao ar, e
-  a versão do rodapé é atualizada junto — nunca antes.
-- Uma entrada por versão. Título no formato `## vX.Y — D de mês de AAAA`,
-  seguido de uma frase que resume a versão, seguida dos itens.
-- Os itens descrevem o que mudou **na página**, na linguagem de quem a
-  visita: seção nova, mudança visual, comportamento. Mudança em `docs/`,
-  `content/` ou no workflow só entra se alterar o que o visitante vê.
-- Números de versão: `0.x` enquanto o site ainda está ganhando as seções
-  básicas. `1.0` quando todas as seções previstas estiverem no ar.
+Changelog público, em <https://dlld.me/changelog/>.
+
+- Página `/changelog/`: o histórico de versões — esta aqui
+- A versão no rodapé de todas as páginas virou link para ele
+- A página é gerada no deploy a partir do markdown do repositório — o
+  primeiro trecho da tubulação que vai servir os Escritos
 
 ## v0.2 — 16 de setembro de 2026
 
-Segunda página: Trabalho, em https://dlld.me/trabalho/.
+Segunda página: Trabalho, em <https://dlld.me/trabalho/>.
 
 - Página `/trabalho/`: o que faço hoje, como cheguei aqui (três entradas,
   em narrativa) e links
@@ -33,7 +30,7 @@ Segunda página: Trabalho, em https://dlld.me/trabalho/.
 
 ## v0.1 — 12 de setembro de 2026
 
-Primeira versão pública, no ar em https://dlld.me.
+Primeira versão pública, no ar em <https://dlld.me>.
 
 - Página única de perfil: foto, nome, apresentação e ficha (nascimento,
   nacionalidade, origem, local)

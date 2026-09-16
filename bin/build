@@ -1,0 +1,218 @@
+#!/usr/bin/env python3
+"""
+bin/build — monta o site em _site/.
+
+Faz três coisas, nesta ordem:
+
+1. Copia o que vai pro ar: as páginas escritas à mão (*.html que o git
+   conhece, fora das pastas de matéria-prima), assets/ e o CNAME.
+2. Gera as páginas que nascem de markdown (a lista PAGINAS, abaixo):
+   converte o .md em HTML e encaixa no template da página.
+3. Injeta em todos os HTML os valores que ninguém escreve à mão:
+
+     {{VERSION}}         primeira entrada datada de docs/CHANGELOG.md (v0.3)
+     {{UPDATED_AT}}      data do último commit, por extenso
+     {{UPDATED_AT_ISO}}  a mesma data em AAAA-MM-DD
+     {{YEAR}}            o ano dela
+
+   Se sobrar algum {{...}} no resultado, o build falha — melhor do que
+   publicar um placeholder.
+
+Roda igual no workflow e na sua máquina:
+
+    bin/build && python3 -m http.server -d _site 8000
+
+Precisa de python3 (3.9+), git e do pacote `markdown`
+(python3 -m pip install markdown). Sem framework, sem config.
+"""
+
+import re
+import shutil
+import subprocess
+import sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+try:
+    import markdown
+except ImportError:
+    sys.exit("bin/build: falta o pacote markdown — python3 -m pip install markdown")
+
+RAIZ = Path(__file__).resolve().parent.parent
+SITE = RAIZ / "_site"
+CHANGELOG = RAIZ / "docs" / "CHANGELOG.md"
+
+# Pastas de matéria-prima: nenhum .html delas vai pro ar.
+MATERIA_PRIMA = {"content", "media", "design", "docs", "templates", "bin"}
+
+# Páginas geradas de markdown: (fonte, template, destino dentro de _site/,
+# transformação). A transformação recebe o HTML que saiu do markdown e
+# devolve o HTML que entra no lugar de {{CONTENT}} no template.
+PAGINAS = [
+    ("docs/CHANGELOG.md", "templates/changelog.html", "changelog/index.html", "changelog"),
+]
+
+MESES = [
+    "janeiro", "fevereiro", "março", "abril", "maio", "junho",
+    "julho", "agosto", "setembro", "outubro", "novembro", "dezembro",
+]
+
+
+def git(*args):
+    return subprocess.run(
+        ["git", *args], cwd=RAIZ, check=True, capture_output=True, text=True
+    ).stdout
+
+
+# 1. O que vai pro ar ---------------------------------------------------------
+
+def paginas_escritas_a_mao():
+    """Os *.html que o git conhece — versionados ou ainda não adicionados,
+    mas não ignorados — fora das pastas de matéria-prima. Sobras na pasta
+    e o _site/ antigo ficam de fora sozinhos."""
+    saida = git("ls-files", "--cached", "--others", "--exclude-standard", "-z", "--", "*.html")
+    for caminho in saida.split("\0"):
+        if caminho and caminho.split("/")[0] not in MATERIA_PRIMA:
+            yield Path(caminho)
+
+
+def copiar_o_que_vai_pro_ar():
+    if SITE.exists():
+        shutil.rmtree(SITE)
+    SITE.mkdir()
+    shutil.copy2(RAIZ / "CNAME", SITE / "CNAME")
+    shutil.copytree(RAIZ / "assets", SITE / "assets")
+    for pagina in sorted(paginas_escritas_a_mao()):
+        destino = SITE / pagina
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(RAIZ / pagina, destino)
+        print(f"  {pagina}")
+
+
+# 2. Páginas geradas de markdown ---------------------------------------------
+
+def md_para_html(texto):
+    """Markdown genérico → HTML. Comentários HTML são notas de produção e
+    não vão pro ar."""
+    texto = re.sub(r"<!--.*?-->", "", texto, flags=re.S)
+    return markdown.markdown(texto, output_format="html")
+
+
+RE_VERSAO = re.compile(r"^(v\d+\.\d+)\s+—\s+(\d{1,2}) de ([a-zç]+) de (\d{4})$")
+
+
+def transformar_changelog(corpo):
+    """Dá ao changelog a forma de ficha: a abertura (h1 + parágrafo) vira a
+    introdução da página, e cada h2 vira uma seção com a versão no rótulo à
+    esquerda e, à direita, a data, a frase-resumo e os itens. "Em andamento"
+    (ou qualquer h2 sem versão e data) vira uma seção sem data."""
+    partes = re.split(r"(?=<h2>)", corpo)
+    abertura, secoes = partes[0], partes[1:]
+
+    abertura = abertura.replace("<h1>", '<h1 class="name">', 1)
+    abertura = abertura.replace("<p>", '<p class="lede">', 1)
+    saida = [f'<section class="intro intro--text">\n{abertura.strip()}\n</section>']
+
+    for secao in secoes:
+        m = re.match(r"<h2>(.*?)</h2>\s*(.*)$", secao, flags=re.S)
+        if not m:
+            sys.exit("bin/build: h2 fora do esperado no changelog")
+        titulo, resto = m.group(1), m.group(2).strip()
+        v = RE_VERSAO.match(titulo)
+        if v:
+            versao, dia, mes, ano = v.groups()
+            if mes not in MESES:
+                sys.exit(f"bin/build: mês desconhecido no changelog: {mes}")
+            iso = f"{ano}-{MESES.index(mes) + 1:02d}-{int(dia):02d}"
+            rotulo = f'<h2 class="sheet__label release__version">{versao}</h2>'
+            data = (f'<p class="release__date"><time datetime="{iso}">'
+                    f"{dia} de {mes} de {ano}</time></p>\n")
+            id_ = versao
+        else:
+            rotulo = f'<h2 class="sheet__label">{titulo}</h2>'
+            data = ""
+            id_ = re.sub(r"[^a-z0-9]+", "-", titulo.lower()).strip("-")
+        saida.append(
+            f'<section class="sheet release" id="{id_}">\n'
+            f"  {rotulo}\n"
+            f'  <div class="sheet__body">\n'
+            f"    {data}"
+            f'    <div class="prose">\n{resto}\n    </div>\n'
+            f"  </div>\n"
+            f"</section>"
+        )
+    return "\n\n".join(saida)
+
+
+TRANSFORMACOES = {"changelog": transformar_changelog}
+
+
+def gerar_paginas():
+    for fonte, template, destino, transformacao in PAGINAS:
+        corpo = md_para_html((RAIZ / fonte).read_text(encoding="utf-8"))
+        corpo = TRANSFORMACOES[transformacao](corpo)
+        pagina = (RAIZ / template).read_text(encoding="utf-8")
+        if "{{CONTENT}}" not in pagina:
+            sys.exit(f"bin/build: {template} não tem {{{{CONTENT}}}}")
+        pagina = pagina.replace("{{CONTENT}}", corpo)
+        saida = SITE / destino
+        saida.parent.mkdir(parents=True, exist_ok=True)
+        saida.write_text(pagina, encoding="utf-8")
+        print(f"  {destino}  ← {fonte}")
+
+
+# 3. Versão e data -------------------------------------------------------------
+
+def versao_atual():
+    """A primeira entrada datada do changelog. "Em andamento" não conta."""
+    for linha in CHANGELOG.read_text(encoding="utf-8").splitlines():
+        if linha.startswith("## "):
+            m = RE_VERSAO.match(linha[3:].strip())
+            if m:
+                return m.group(1)
+    sys.exit("bin/build: nenhuma entrada datada em docs/CHANGELOG.md")
+
+
+def data_do_ultimo_commit():
+    ts = int(git("log", "-1", "--format=%ct").strip())
+    try:
+        from zoneinfo import ZoneInfo
+        fuso = ZoneInfo("America/Sao_Paulo")
+    except Exception:  # sem base de fusos na máquina: São Paulo não tem horário de verão
+        fuso = timezone(timedelta(hours=-3))
+    d = datetime.fromtimestamp(ts, fuso)
+    return f"{d.day} de {MESES[d.month - 1]} de {d.year}", d.strftime("%Y-%m-%d"), str(d.year)
+
+
+def injetar_versao_e_data():
+    versao = versao_atual()
+    extenso, iso, ano = data_do_ultimo_commit()
+    valores = {
+        "{{VERSION}}": versao,
+        "{{UPDATED_AT}}": extenso,
+        "{{UPDATED_AT_ISO}}": iso,
+        "{{YEAR}}": ano,
+    }
+    print(f"  versão {versao}, atualizada em {extenso}")
+    sobras = []
+    for html in sorted(SITE.rglob("*.html")):
+        texto = html.read_text(encoding="utf-8")
+        for chave, valor in valores.items():
+            texto = texto.replace(chave, valor)
+        html.write_text(texto, encoding="utf-8")
+        for m in re.finditer(r"{{[A-Z_]+}}", texto):
+            sobras.append(f"{html.relative_to(SITE)}: {m.group(0)}")
+    if sobras:
+        sys.exit("bin/build: placeholder não substituído:\n  " + "\n  ".join(sobras))
+
+
+# -----------------------------------------------------------------------------
+
+if __name__ == "__main__":
+    print("Páginas:")
+    copiar_o_que_vai_pro_ar()
+    print("Geradas de markdown:")
+    gerar_paginas()
+    print("Injetado:")
+    injetar_versao_e_data()
+    print(f"Pronto: {SITE.relative_to(RAIZ)}/")

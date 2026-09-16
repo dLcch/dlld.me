@@ -22,40 +22,17 @@ jobs:
         with:
           fetch-depth: 0
 
-      # Só o que vai pro ar entra no artefato: as páginas, os assets e o CNAME.
-      # content/, docs/, design/ e o resto são matéria-prima e ficam de fora.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # bin/build faz tudo: monta _site/ só com o que vai pro ar, gera as
+      # páginas que nascem de markdown e injeta versão e data nos HTML.
+      # O mesmo script roda na máquina para conferir antes do push.
       - name: Montar o site
         run: |
-          rm -rf _site
-          mkdir -p _site
-          cp CNAME _site/
-          cp -R assets _site/assets
-          find . -name '*.html' \
-            -not -path './_site/*' -not -path './.git/*' \
-            -not -path './design/*' -not -path './docs/*' \
-            -not -path './content/*' -not -path './media/*' \
-            -not -path './node_modules/*' \
-          | while read -r f; do
-              mkdir -p "_site/$(dirname "$f")"
-              cp "$f" "_site/$f"
-            done
-          echo "Páginas:"; find _site -name '*.html' | sort
-
-      - name: Injetar data da última atualização
-        run: |
-          TS=$(git log -1 --format=%ct)
-          MESES=(janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro)
-          DIA=$(TZ=America/Sao_Paulo date -u -d "@$TS" +%-d)
-          MES_NUM=$(TZ=America/Sao_Paulo date -u -d "@$TS" +%-m)
-          ANO=$(TZ=America/Sao_Paulo date -u -d "@$TS" +%Y)
-          ISO=$(TZ=America/Sao_Paulo date -u -d "@$TS" +%Y-%m-%d)
-          DATA="$DIA de ${MESES[$((MES_NUM-1))]} de $ANO"
-          echo "Data de atualização: $DATA"
-          find _site -name '*.html' -print0 \
-            | xargs -0 sed -i "s/{{UPDATED_AT}}/$DATA/g; s/{{UPDATED_AT_ISO}}/$ISO/g; s/{{YEAR}}/$ANO/g"
-          if grep -rl "{{" _site --include='*.html'; then
-            echo "Placeholder não substituído:"; grep -rno "{{[A-Z_]*}}" _site --include='*.html'; exit 1
-          fi
+          python3 -m pip install --quiet 'markdown==3.10.3'
+          python3 bin/build
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
