@@ -17,7 +17,8 @@ assets/         css, imagens otimizadas e fontes que as páginas carregam
 bin/build       monta o site: copia as páginas, gera as de markdown, injeta versão e data
 templates/      esqueleto HTML das páginas geradas (um por página)
 content/        a copy em markdown — fonte da verdade dos textos
-docs/           changelog (vira /changelog/ no ar), mapa de estrutura, branding
+docs/           changelog (vira /changelog/ no ar), mapa de estrutura, branding, journal
+BACKLOG.md      o trabalho priorizado até a v1.0 (não vai pro ar)
 media/          originais (fotos em alta, etc). Não versionado.
 design/         canvas do Claude Design e referências visuais
 ```
@@ -53,6 +54,11 @@ Enquanto a versão está sendo feita, o que muda vai entrando na seção
 "Em andamento" de `docs/CHANGELOG.md`. No commit que publica, ela vira
 `## vX.Y — D de mês de AAAA` e fica só com o que de fato foi ao ar. Só isso:
 a versão do rodapé é lida dessa entrada pelo build.
+
+No mesmo commit, as anotações da versão em `docs/journal.md` são triadas:
+cada uma vira regra no `CLAUDE.md`, mudança numa skill ou item do
+`BACKLOG.md`, ou fica de fora. As anotações continuam no journal como
+registro.
 
 O changelog é público (https://dlld.me/changelog/), então cada entrada é
 escrita para quem visita o site:
