@@ -58,9 +58,8 @@ O que a v0.2 mudou fora da página nova:
 - Em `/trabalho/index.html` os assets ficam em `../assets/`
 - Folha de impressão (`@media print`) no `main.css`, para as duas páginas
 
-Pendência que ficou: `docs/branding.md` diz que a v0.1 não tem identidade,
-mas a direção "ficha técnica" já decidiu paleta e tipografia. Reescrever
-como registro do que existe, não como pendência.
+`docs/branding.md` foi reescrito como registro do que está no ar (paleta,
+tipografia, marca, foto, tom), em vez de pendência.
 
 Processo usado: copy em `content/` → artboard no Claude Design → HTML.
 
