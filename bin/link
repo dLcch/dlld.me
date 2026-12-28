@@ -1,0 +1,116 @@
+#!/usr/bin/env python3
+"""
+bin/link — acrescenta um link à página Agora (/now).
+
+    bin/link URL [--frase "por que me interessou"] [--titulo "título"]
+
+Grava em content/now-links.md, no topo da lista, uma linha com a data de
+hoje; o link vale por 7 dias. Sem --titulo, busca o título na própria
+página. O X não entrega a página para scripts: nele o --titulo é
+obrigatório. Só usa a biblioteca padrão.
+"""
+
+import argparse
+import re
+import sys
+import urllib.request
+from datetime import datetime, timedelta, timezone
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+
+LINKS = Path(__file__).resolve().parent.parent / "content" / "now-links.md"
+CABECALHO = """<!-- Links da página Agora (/now), mais recente primeiro. Mantido por
+     bin/link; cada um vale 7 dias a partir da data. Formato da linha:
+     - AAAA-MM-DD · [título](url) — frase -->
+
+"""
+HOJE = datetime.now(timezone(timedelta(hours=-3))).date()  # São Paulo
+SITES_X = {"x.com", "twitter.com", "mobile.twitter.com"}
+
+
+class Titulo(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.og = None
+        self.title = ""
+        self.dentro = False
+        self.fechou = False
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag == "title" and not self.fechou:
+            self.dentro = True
+        if tag == "meta" and a.get("property") == "og:title" and not self.og:
+            self.og = a.get("content")
+
+    def handle_endtag(self, tag):
+        if tag == "title":
+            self.dentro, self.fechou = False, True
+
+    def handle_data(self, data):
+        if self.dentro:
+            self.title += data
+
+
+def host(url):
+    return (urlsplit(url).hostname or "").removeprefix("www.")
+
+
+def limpar(url):
+    """Tira os parâmetros de rastreamento."""
+    p = urlsplit(url.strip())
+    if p.scheme not in ("http", "https") or not p.hostname:
+        sys.exit("bin/link: o endereço precisa começar com http:// ou https://")
+    fora = {"fbclid", "gclid", "igshid"} | ({"s", "t"} if host(url) in SITES_X else set())
+    q = [(k, v) for k, v in parse_qsl(p.query, keep_blank_values=True)
+         if k not in fora and not k.startswith("utm_")]
+    limpa = urlunsplit((p.scheme, p.netloc, p.path, urlencode(q), p.fragment))
+    return limpa.replace("(", "%28").replace(")", "%29").replace(" ", "%20")
+
+
+def buscar_titulo(url):
+    if host(url) in SITES_X:
+        return None
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (dlld.me bin/link)"})
+    try:
+        with urllib.request.urlopen(req, timeout=15) as r:
+            texto = r.read(1_000_000).decode(r.headers.get_content_charset() or "utf-8", "replace")
+    except (OSError, ValueError, LookupError):
+        return None
+    t = Titulo()
+    t.feed(texto)
+    return t.og or t.title
+
+
+def uma_linha(texto):
+    return re.sub(r"\s+", " ", texto or "").strip()
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Acrescenta um link à página Agora.")
+    ap.add_argument("url")
+    ap.add_argument("--frase", default="")
+    ap.add_argument("--titulo", default="")
+    a = ap.parse_args()
+
+    url = limpar(a.url)
+    texto = LINKS.read_text(encoding="utf-8") if LINKS.exists() else CABECALHO
+    if f"]({url})" in texto:
+        sys.exit("bin/link: esse link já está na lista")
+    titulo = uma_linha(a.titulo) or uma_linha(buscar_titulo(url))
+    if not titulo:
+        sys.exit("bin/link: não consegui o título; rode de novo com --titulo \"...\"")
+    titulo = re.sub(r"([\\\[\]<>*_`])", r"\\\1", titulo)
+
+    linha = f"- {HOJE.isoformat()} · [{titulo}]({url})"
+    if uma_linha(a.frase):
+        linha += f" — {uma_linha(a.frase)}"
+    m = re.search(r"^- \d{4}-", texto, flags=re.M)
+    pos = m.start() if m else len(texto)
+    LINKS.write_text(texto[:pos] + linha + "\n" + texto[pos:], encoding="utf-8")
+    print(f"{linha}\nno ar até {(HOJE + timedelta(days=7)).strftime('%d/%m/%Y')}")
+
+
+if __name__ == "__main__":
+    main()

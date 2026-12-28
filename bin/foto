@@ -1,0 +1,166 @@
+#!/usr/bin/env python3
+"""
+bin/foto — prepara as fotos de media/inbox/ para a página Agora (/now).
+
+Para cada foto da inbox:
+
+1. Lê no EXIF o dia em que foi tirada, se houver.
+2. Grava em assets/img/now/ as versões da web (até 800 e 1600 de largura,
+   webp e jpg), sem metadado nenhum: o repositório é público e foto de
+   celular carrega GPS.
+3. Anota no registro (assets/img/now/fotos.json) quando foi tirada e quando
+   foi postada (hoje).
+4. Move o original para media/now/, que o git ignora.
+
+Vale por 7 dias a partir do dia em que foi tirada ou, sem essa data, do dia
+em que foi postada. Foto que já chega vencida é arquivada sem ser publicada.
+
+Precisa de Pillow e, para as fotos HEIC do iPhone, de pillow-heif:
+
+    python3 -m pip install Pillow pillow-heif
+"""
+
+import hashlib
+import io
+import json
+import sys
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+try:
+    from PIL import Image, ImageCms, ImageOps
+except ImportError:
+    sys.exit("bin/foto: falta o Pillow — python3 -m pip install Pillow pillow-heif")
+
+try:
+    import pillow_heif
+    pillow_heif.register_heif_opener()
+    TEM_HEIF = True
+except ImportError:
+    TEM_HEIF = False
+
+RAIZ = Path(__file__).resolve().parent.parent
+INBOX = RAIZ / "media" / "inbox"
+ORIGINAIS = RAIZ / "media" / "now"
+WEB = RAIZ / "assets" / "img" / "now"
+REGISTRO = WEB / "fotos.json"
+
+LARGURAS = (800, 1600)
+VALIDADE = timedelta(days=7)
+HOJE = datetime.now(timezone(timedelta(hours=-3))).date()  # São Paulo
+
+
+def data_em_que_foi_tirada(im):
+    """DateTimeOriginal do EXIF. Data ilegível ou no futuro não conta."""
+    valor = im.getexif().get_ifd(0x8769).get(36867)
+    try:
+        d = datetime.strptime(str(valor).strip("\0 ")[:10], "%Y:%m:%d").date()
+    except ValueError:
+        return None
+    return d if d <= HOJE else None
+
+
+def imagem_limpa(im):
+    """Endireita, converte para sRGB e copia só os pixels para uma imagem
+    nova: nada do arquivo original vem junto."""
+    icc = im.info.get("icc_profile")
+    im = ImageOps.exif_transpose(im)
+    if im.mode in ("RGBA", "LA", "P"):
+        im = im.convert("RGBA")
+        fundo = Image.new("RGBA", im.size, "white")
+        im = Image.alpha_composite(fundo, im)
+    im = im.convert("RGB")
+    if icc:
+        try:
+            im = ImageCms.profileToProfile(
+                im, ImageCms.ImageCmsProfile(io.BytesIO(icc)),
+                ImageCms.createProfile("sRGB"), outputMode="RGB")
+        except ImageCms.PyCMSError:
+            pass
+    nova = Image.new("RGB", im.size)
+    nova.paste(im)
+    return nova
+
+
+def gravar_versoes(im, nome):
+    for largura in LARGURAS:
+        v = im
+        if im.width > largura:
+            v = im.resize((largura, round(im.height * largura / im.width)), Image.LANCZOS)
+        for ext, opcoes in (("webp", {"quality": 80, "method": 6}),
+                            ("jpg", {"quality": 82, "optimize": True, "progressive": True})):
+            destino = WEB / f"{nome}-{largura}.{ext}"
+            v.save(destino, **opcoes)
+            with Image.open(destino) as conferida:
+                if len(conferida.getexif()) or conferida.info.get("xmp"):
+                    sys.exit(f"bin/foto: {destino.name} saiu com metadados; nada deve ser commitado")
+
+
+def arquivar(origem):
+    destino = ORIGINAIS / origem.name
+    n = 2
+    while destino.exists():
+        destino = ORIGINAIS / f"{origem.stem}-{n}{origem.suffix}"
+        n += 1
+    origem.rename(destino)
+
+
+def br(d):
+    return d.strftime("%d/%m/%Y")
+
+
+def main():
+    for pasta in (INBOX, ORIGINAIS, WEB):
+        pasta.mkdir(parents=True, exist_ok=True)
+    fotos = json.loads(REGISTRO.read_text(encoding="utf-8")) if REGISTRO.exists() else []
+    ids = {f["id"] for f in fotos}
+
+    entradas = sorted(p for p in INBOX.iterdir() if p.is_file() and not p.name.startswith("."))
+    if not entradas:
+        print("Inbox vazia.")
+        return
+
+    falhas = 0
+    for origem in entradas:
+        id_ = hashlib.sha256(origem.read_bytes()).hexdigest()[:10]
+        if id_ in ids:
+            arquivar(origem)
+            print(f"  {origem.name}: repetida, só arquivada")
+            continue
+        try:
+            with Image.open(origem) as im:
+                tirada = data_em_que_foi_tirada(im)
+                vence = (tirada or HOJE) + VALIDADE
+                limpa = imagem_limpa(im) if vence >= HOJE else None
+        except OSError:
+            falhas += 1
+            dica = (" (HEIC precisa de pillow-heif)"
+                    if origem.suffix.lower() in (".heic", ".heif") and not TEM_HEIF else "")
+            print(f"  {origem.name}: não consegui abrir{dica}; continua na inbox")
+            continue
+        if limpa is None:
+            arquivar(origem)
+            print(f"  {origem.name}: tirada em {br(tirada)}, já venceu; arquivada sem publicar")
+            continue
+        nome = f"{(tirada or HOJE).isoformat()}-{id_}"
+        gravar_versoes(limpa, nome)
+        fotos.append({
+            "id": id_,
+            "arquivo": nome,
+            "largura": limpa.width,
+            "altura": limpa.height,
+            "tirada": tirada.isoformat() if tirada else None,
+            "postada": HOJE.isoformat(),
+        })
+        ids.add(id_)
+        # Registro antes de arquivar: se algo parar no meio, nada se perde.
+        REGISTRO.write_text(json.dumps(fotos, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        arquivar(origem)
+        base = f"tirada em {br(tirada)}" if tirada else "sem data de captura, conta a partir de hoje"
+        print(f"  {origem.name}: {base}; no ar até {br(vence)}  → {nome}")
+    if falhas:
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

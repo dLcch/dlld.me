@@ -1,0 +1,21 @@
+---
+name: link
+description: 'Acrescenta à página Agora (/now) um link (artigo, notícia, blog, post do X) ou um assunto que está na cabeça do Diego, commita e envia. Use quando ele colar um link para o Agora ou escrever "assunto: ...".'
+argument-hint: "<url> [frase] | assunto: ..."
+---
+
+Antes de tudo: `git status --short --branch` e `git pull --ff-only`. Se o pull falhar, pare e mostre o motivo.
+
+## Link
+
+1. Se ele não disse por que o link interessou, faça uma pergunta só: "o que te chamou a atenção?". Se ele disser "só o link", siga sem frase. Nunca escreva a frase por ele.
+2. Rode `bin/link URL --frase "..."`. O título vem da página. No X não vem: peça o título a ele e passe em `--titulo`.
+3. Confira o título. Se vier genérico ou com o nome do site sobrando, corrija a linha em `content/now-links.md`.
+
+## Assunto
+
+Assunto é o que ele está pensando, sem link. Vai na prosa de "Esta semana" em `content/now.md`, sem rótulo, nas palavras dele: corrija só erro de digitação e gramática, porque a escrita é treino dele. Se já houver um assunto lá, pergunte se o novo substitui ou se soma. Não vence sozinho. Se o mesmo assunto estiver na página há mais de três semanas, lembre uma vez que ele pode virar texto do Blog.
+
+## Fechar
+
+Commite e envie seguindo "Conteúdo do Agora" no `CLAUDE.md`. Só `content/now-links.md` ou `content/now.md` entra no commit. Exemplo: `now: adiciona um link`. Responda com a linha que entrou e até quando fica no ar.
