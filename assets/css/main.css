@@ -294,6 +294,51 @@ img { max-width: 100%; }
 
 .prose code { font-family: var(--mono); font-size: 0.82em; color: var(--ink-value); }
 
+/* Página Agora */
+
+/* Subtítulo da seção, sob o rótulo: "que se repete" */
+.sheet__sub {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 15px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink-muted);
+}
+
+.week { grid-template-columns: 220px minmax(0, 1fr); }
+.week__body { display: flex; flex-direction: column; gap: 34px; min-width: 0; }
+.week__body .prose { max-width: 620px; }
+
+/* Fotos: uma faixa que se passa com o dedo ou o trackpad, sem script e sem
+   andar sozinha. Todas inteiras, na mesma altura; a que ficaria mais larga
+   que a coluna encolhe para caber. */
+.photos {
+  --h: 420px;
+  margin: 0;
+  padding: 0 0 14px;
+  list-style: none;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #ccc5ba transparent;
+}
+.photos:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.photos__item { flex: none; width: min(100%, calc(var(--h) * var(--r))); scroll-snap-align: start; }
+.photos__item img { display: block; width: 100%; height: auto; background: var(--rule-soft); }
+.photos__date { display: block; margin-top: 10px; font-size: 11px; letter-spacing: 0.06em; color: var(--ink-muted); }
+
+/* Links: título, a frase do Diego, de onde veio */
+.reads { margin: 0; padding: 0; max-width: 620px; list-style: none; display: flex; flex-direction: column; gap: 22px; }
+.reads__item p { margin: 0; font-family: var(--serif); font-size: 17px; line-height: 1.6; color: var(--ink-body); text-wrap: pretty; }
+.reads__item .reads__meta { margin-top: 4px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; color: var(--ink-muted); }
+
 /* Telas estreitas */
 
 @media (max-width: 720px) {
@@ -329,6 +374,9 @@ img { max-width: 100%; }
   .prose { font-size: 16.5px; }
   .release .prose > p:first-child { font-size: 18px; }
   .entries { gap: 36px; }
+  .week__body { gap: 28px; align-self: stretch; }
+  .photos { --h: 260px; gap: 10px; }
+  .photos__item { width: min(88%, calc(var(--h) * var(--r))); } /* a ponta da próxima aparece */
   .entry__title { font-size: 23px; }
 }
 
@@ -361,6 +409,7 @@ img { max-width: 100%; }
   .sheet__label { padding-top: 0; margin-bottom: 10pt; }
   .sheet__body { max-width: none; }
   .entries { gap: 20pt; }
+  .photos { --h: 130px; flex-wrap: wrap; overflow: visible; }
   .prose p { break-inside: avoid-page; }
   .entry__title, .entry__period, .sheet__label { break-after: avoid-page; }
 

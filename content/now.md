@@ -1,20 +1,28 @@
 <!-- Página Agora (https://dlld.me/now/), gerada no deploy por bin/build.
      Seções, nesta ordem: Esta semana, Rotina, Objetivo, Responsabilidade.
-     Seção sem conteúdo não entra. A data do topo vem do git.
+     O que vem depois do travessão no título é o subtítulo. Seção sem
+     conteúdo não entra. Em "Esta semana", o texto é o assunto; fotos e
+     links entram sozinhos. A data do topo vem do git.
      Texto aprovado pelo Diego em 28/12/2026: são as palavras dele; não
      polir sem ele pedir.
      Fora da página: metas e pilotos do Dr Paws, renda. -->
 
 # Agora
 
-## Objetivo
+## Esta semana — que passa
+
+## Rotina — que se repete
+
+Em desenvolvimento.
+
+## Objetivo — que se mede
 
 - Leitura completa de *O Teste da Mãe*, *Sprint* e *Responsabilidade Extrema*
 - 72 kg + six-pack
 - Aprender Jira
 - Evoluir no Claude
 
-## Responsabilidade
+## Responsabilidade — que nunca acaba
 
 Minha família é minha prioridade.
 

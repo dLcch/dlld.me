@@ -26,12 +26,16 @@ Precisa de python3 (3.9+), git e do pacote `markdown`
 (python3 -m pip install markdown). Sem framework, sem config.
 """
 
+import html
+import json
+import os
 import re
 import shutil
 import subprocess
 import sys
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+from urllib.parse import urlsplit
 
 try:
     import markdown
@@ -149,6 +153,114 @@ def transformar_changelog(corpo):
 FONTES_DO_AGORA = ["content/now.md", "content/now-links.md", "assets/img/now"]
 
 
+FOTOS_WEB = "assets/img/now"
+LINKS_DO_AGORA = RAIZ / "content" / "now-links.md"
+VALIDADE = timedelta(days=7)
+RE_LINK = re.compile(r"^- (\d{4}-\d{2}-\d{2}) · (\[.*\]\((\S+)\))(?: — (.*))?$")
+
+
+def hoje():
+    """O dia em São Paulo. DLLD_HOJE=AAAA-MM-DD simula outro dia, para
+    conferir o que vence."""
+    if os.environ.get("DLLD_HOJE"):
+        return date.fromisoformat(os.environ["DLLD_HOJE"])
+    return datetime.now(timezone(timedelta(hours=-3))).date()
+
+
+def vale(dia):
+    return hoje() <= dia + VALIDADE
+
+
+def dia_e_mes(d):
+    return f"{d.day} de {MESES[d.month - 1]}"
+
+
+def fotos_validas():
+    """Do registro de bin/foto, as fotos com até 7 dias, mais recente
+    primeiro. Conta do dia em que foi tirada ou, sem ele, do dia em que foi
+    postada."""
+    registro = RAIZ / FOTOS_WEB / "fotos.json"
+    if not registro.exists():
+        return []
+    fotos = json.loads(registro.read_text(encoding="utf-8"))
+    for f in fotos:
+        f["dia"] = date.fromisoformat(f["tirada"] or f["postada"])
+    return sorted((f for f in fotos if vale(f["dia"])), key=lambda f: f["dia"], reverse=True)
+
+
+def retirar_fotos_vencidas():
+    """O que venceu também não vai para o _site/: fora da página e fora do
+    endereço da imagem. O registro não é publicado."""
+    pasta = SITE / FOTOS_WEB
+    if not pasta.exists():
+        return
+    ficam = {f["arquivo"] for f in fotos_validas()}
+    for arquivo in pasta.iterdir():
+        if arquivo.stem.rsplit("-", 1)[0] not in ficam:
+            arquivo.unlink()
+
+
+def montar_fotos():
+    itens = []
+    for f in fotos_validas():
+        base, l, a = f"../{FOTOS_WEB}/{f['arquivo']}", f["largura"], f["altura"]
+        def srcset(ext):
+            return ", ".join(f"{base}-{n}.{ext} {min(n, l)}w" for n in (800, 1600))
+        tamanho = f"{round(420 * l / a)}px"
+        itens.append(
+            f'<li class="photos__item" style="--r: {l / a:.4f}">\n'
+            f'<picture><source type="image/webp" srcset="{srcset("webp")}" sizes="{tamanho}">'
+            f'<img src="{base}-800.jpg" srcset="{srcset("jpg")}" sizes="{tamanho}" '
+            f'width="{l}" height="{a}" alt="Foto de {dia_e_mes(f["dia"])}" loading="lazy"></picture>\n'
+            f'<time class="photos__date" datetime="{f["dia"].isoformat()}">{dia_e_mes(f["dia"])}</time>\n</li>'
+        )
+    if not itens:
+        return ""
+    return ('<ul class="photos" tabindex="0" aria-label="Fotos da semana">\n'
+            + "\n".join(itens) + "\n</ul>")
+
+
+def montar_links():
+    if not LINKS_DO_AGORA.exists():
+        return ""
+    texto = re.sub(r"<!--.*?-->", "", LINKS_DO_AGORA.read_text(encoding="utf-8"), flags=re.S)
+    itens = []
+    for linha in filter(None, map(str.strip, texto.splitlines())):
+        m = RE_LINK.match(linha)
+        if not m:
+            sys.exit(f"bin/build: linha fora do formato em now-links.md: {linha}")
+        dia = date.fromisoformat(m.group(1))
+        if not vale(dia):
+            continue
+        site = html.escape((urlsplit(m.group(3)).hostname or "").removeprefix("www."))
+        frase = md_para_html(m.group(4)) + "\n" if m.group(4) else ""
+        itens.append(
+            f'<li class="reads__item">\n{md_para_html(m.group(2))}\n{frase}'
+            f'<p class="reads__meta">{site} · <time datetime="{dia.isoformat()}">{dia_e_mes(dia)}</time></p>\n</li>'
+        )
+    return '<ul class="reads">\n' + "\n".join(itens) + "\n</ul>" if itens else ""
+
+
+def rotulo(titulo):
+    """"Rotina — que se repete": o que vem depois do travessão é subtítulo."""
+    nome, _, sub = titulo.partition(" — ")
+    if sub:
+        sub = f' <span class="sheet__sub">{sub}</span>'
+    return f'<h2 class="sheet__label">{nome}{sub}</h2>'
+
+
+def montar_esta_semana(titulo, prosa):
+    """Fotos, depois os assuntos (a prosa de now.md), depois os links. Sem
+    nada disso, a seção não existe."""
+    if prosa:
+        prosa = f'<div class="prose">\n{prosa}\n</div>'
+    partes = [p for p in (montar_fotos(), prosa, montar_links()) if p]
+    if not partes:
+        return None
+    return (f'<section class="sheet week">\n  {rotulo(titulo)}\n'
+            '  <div class="week__body">\n' + "\n".join(partes) + "\n  </div>\n</section>")
+
+
 def transformar_now(corpo):
     """A página Agora: o título com a data das fontes, e cada h2 vira uma
     linha de ficha, com o rótulo à esquerda e o texto à direita."""
@@ -160,14 +272,19 @@ def transformar_now(corpo):
         f'<p class="release__date">Atualizado em <time datetime="{iso}">{extenso}</time></p>\n'
         f"</section>"
     ]
-    for secao in partes[1:]:
-        m = re.match(r"<h2>(.*?)</h2>\s*(.*)$", secao, flags=re.S)
-        titulo, resto = m.group(1), m.group(2).strip()
+    secoes = [re.match(r"<h2>(.*?)</h2>\s*(.*)$", s, flags=re.S).groups() for s in partes[1:]]
+    for titulo, resto in secoes:
+        resto = resto.strip()
+        if titulo.startswith("Esta semana"):
+            semana = montar_esta_semana(titulo, resto)
+            if semana:
+                saida.append(semana)
+            continue
         if not resto:
             continue
         saida.append(
             f'<section class="sheet">\n'
-            f'  <h2 class="sheet__label">{titulo}</h2>\n'
+            f'  {rotulo(titulo)}\n'
             f'  <div class="sheet__body prose">\n{resto}\n  </div>\n'
             f"</section>"
         )
@@ -244,6 +361,7 @@ def injetar_versao_e_data():
 if __name__ == "__main__":
     print("Páginas:")
     copiar_o_que_vai_pro_ar()
+    retirar_fotos_vencidas()
     print("Geradas de markdown:")
     gerar_paginas()
     print("Injetado:")

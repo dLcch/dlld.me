@@ -98,8 +98,9 @@ navegação; a data do topo é a do último commit nessas fontes. Regras da
 copy: objetivos sempre pela ótica pessoal; a família
 abre a Responsabilidade; o texto é do Diego, sem polir
 
-A v0.5 nasce só com Objetivo e Responsabilidade; seção sem conteúdo não
-aparece.
+A v0.5 nasceu com Objetivo e Responsabilidade; a v0.6 trouxe Esta semana, a
+Rotina (em desenvolvimento) e os subtítulos. O build descarta o que passou de
+7 dias, da página e do `_site/`, e roda todo dia pelo agendamento.
 
 ### Rodapé
 - Versão da página (ex.: `v0.3`) — lida do `CHANGELOG.md` pelo build; é
@@ -109,8 +110,6 @@ aparece.
 
 ## Previsto
 
-- "Esta semana" no Agora — fotos e links de até sete dias; `bin/foto` e
-  `bin/link` existem, falta o build mostrar
 - Trajetória de vida — seção do Perfil, não só profissional
 - Blog — textos que eu escrever, cada um com sua data e seu endereço, listados
   numa página. A tubulação markdown → HTML existe desde a v0.3 (`bin/build`);
@@ -203,3 +202,7 @@ O registro A do WebsiteBuilder da GoDaddy foi removido. Os registros NS, SOA,
 | 2026-12-28 | Atualizar o Agora não gera versão; a data do topo vem do último commit nas fontes da página | A versão é o nascimento da página; depois é conteúdo. Data escrita à mão vira mentira em duas semanas |
 | 2026-12-28 | Fotos e links processados pelo Claude com scripts do repositório (`bin/foto`, `bin/link`) e skills (`/foto`, `/link`), a partir de `media/inbox/` e de links colados numa sessão dedicada; o conteúdo do Agora é commitado e enviado pelo Claude logo depois, sem `/commit` | Uma sessão nova não tem a memória da conversa; procedimento em código faz igual sempre. Agilidade na manutenção semanal; versão do site continua exigindo `/commit` |
 | 2026-12-28 | Agora entra na navegação; a primeira versão vai direto para o HTML e o artboard fica para as fotos | Fala de mim, como Perfil e Trabalho. Só com texto, a página usa o vocabulário que já existe; as fotos é que são novidade |
+| 2026-12-28 | Subtítulo em cada seção do Agora: que passa, que se repete, que se mede, que nunca acaba | A definição de cada categoria é o que explica a página a quem chega |
+| 2026-12-28 | Rotina aparece antes de ter conteúdo, como "Em desenvolvimento" | Sem ela, o trabalho contínuo fica com uma perna faltando |
+| 2026-12-28 | "Esta semana" aprovada sobre a página renderizada, sem artboard antes | O render com as fotos reais mostrou mais do que um artboard mostraria; o canvas fica para registro |
+| 2026-12-28 | Foto de criança sem camisa ou de quem não sabe que vai aparecer fica fora do Agora | O repositório é público e o histórico é permanente |

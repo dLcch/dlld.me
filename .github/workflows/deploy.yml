@@ -4,6 +4,10 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Todo dia, 0h10 em São Paulo: tira do Agora as fotos e os links que
+  # passaram de 7 dias, mesmo sem push.
+  schedule:
+    - cron: "10 3 * * *"
 
 permissions:
   contents: read

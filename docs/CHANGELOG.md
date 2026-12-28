@@ -7,6 +7,15 @@
 
 O que mudou por aqui, versão a versão. A versão do rodapé é sempre a mais recente desta lista.
 
+## v0.6 — 28 de dezembro de 2026
+
+Esta semana, na página Agora: <https://dlld.me/now/>.
+
+- Fotos recentes, para passar com o dedo, e os links que me interessaram;
+  tudo sai da página depois de 7 dias
+- Cada seção ganhou um subtítulo que diz o que ela é
+- Rotina aparece, ainda em desenvolvimento
+
 ## v0.5 — 28 de dezembro de 2026
 
 Página nova: Agora, em <https://dlld.me/now/>.

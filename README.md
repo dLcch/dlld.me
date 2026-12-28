@@ -50,6 +50,13 @@ python3 -m http.server -d _site 8000     # http://localhost:8000
 
 A data que aparece localmente é a do último commit, não a de agora.
 
+## Atualizar o Agora
+
+Fotos em `media/inbox/`, links e assuntos na conversa da sessão semanal; as
+skills `/foto` e `/link` fazem o resto. Fotos e links saem sozinhos depois de
+7 dias. É conteúdo, não versão. Para ver a página em outro dia:
+`DLLD_HOJE=2027-01-05 bin/build`.
+
 ## Ao mudar de versão
 
 Enquanto a versão está sendo feita, o que muda vai entrando na seção
