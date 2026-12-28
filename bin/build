@@ -50,6 +50,7 @@ MATERIA_PRIMA = {"content", "media", "design", "docs", "templates", "bin"}
 # devolve o HTML que entra no lugar de {{CONTENT}} no template.
 PAGINAS = [
     ("docs/CHANGELOG.md", "templates/changelog.html", "changelog/index.html", "changelog"),
+    ("content/now.md", "templates/now.html", "now/index.html", "now"),
 ]
 
 MESES = [
@@ -144,7 +145,36 @@ def transformar_changelog(corpo):
     return "\n\n".join(saida)
 
 
-TRANSFORMACOES = {"changelog": transformar_changelog}
+# A data do Agora é a do último commit nestas fontes, não a do site.
+FONTES_DO_AGORA = ["content/now.md", "content/now-links.md", "assets/img/now"]
+
+
+def transformar_now(corpo):
+    """A página Agora: o título com a data das fontes, e cada h2 vira uma
+    linha de ficha, com o rótulo à esquerda e o texto à direita."""
+    partes = re.split(r"(?=<h2>)", corpo)
+    extenso, iso, _ = data_do_ultimo_commit(*FONTES_DO_AGORA)
+    abertura = partes[0].replace("<h1>", '<h1 class="name">', 1).strip()
+    saida = [
+        f'<section class="intro intro--text">\n{abertura}\n'
+        f'<p class="release__date">Atualizado em <time datetime="{iso}">{extenso}</time></p>\n'
+        f"</section>"
+    ]
+    for secao in partes[1:]:
+        m = re.match(r"<h2>(.*?)</h2>\s*(.*)$", secao, flags=re.S)
+        titulo, resto = m.group(1), m.group(2).strip()
+        if not resto:
+            continue
+        saida.append(
+            f'<section class="sheet">\n'
+            f'  <h2 class="sheet__label">{titulo}</h2>\n'
+            f'  <div class="sheet__body prose">\n{resto}\n  </div>\n'
+            f"</section>"
+        )
+    return "\n\n".join(saida)
+
+
+TRANSFORMACOES = {"changelog": transformar_changelog, "now": transformar_now}
 
 
 def gerar_paginas():
@@ -173,8 +203,11 @@ def versao_atual():
     sys.exit("bin/build: nenhuma entrada datada em docs/CHANGELOG.md")
 
 
-def data_do_ultimo_commit():
-    ts = int(git("log", "-1", "--format=%ct").strip())
+def data_do_ultimo_commit(*caminhos):
+    """Do site inteiro ou, com caminhos, do último commit que tocou neles.
+    Caminho ainda sem commit (só na máquina) cai na data do site."""
+    saida = git("log", "-1", "--format=%ct", "--", *caminhos).strip()
+    ts = int(saida or git("log", "-1", "--format=%ct").strip())
     try:
         from zoneinfo import ZoneInfo
         fuso = ZoneInfo("America/Sao_Paulo")

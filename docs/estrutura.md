@@ -86,6 +86,21 @@ Artboard da página no canvas "Site dlld.me": ainda não existe. A página
 foi direto para o HTML porque só usa vocabulário que a Trabalho já tinha;
 o artboard entra depois, como registro.
 
+### Agora (v0.5)
+Em `/now/`. A "now page" (nownownow.com/about): no que estou focado
+neste ponto da vida, organizada pelo trabalho contínuo e lida do vivo para
+o estável: **Esta semana** (fotos e links de até sete dias, mais os
+assuntos que estão na minha cabeça), **Rotina** (o que se repete),
+**Objetivo** (o que se mede, cada item com a sua medida) e
+**Responsabilidade** (o que nunca acaba). Gerada no deploy a partir de
+`content/now.md`, `content/now-links.md` e `assets/img/now/`; entra na
+navegação; a data do topo é a do último commit nessas fontes. Regras da
+copy: objetivos sempre pela ótica pessoal; a família
+abre a Responsabilidade; o texto é do Diego, sem polir
+
+A v0.5 nasce só com Objetivo e Responsabilidade; seção sem conteúdo não
+aparece.
+
 ### Rodapé
 - Versão da página (ex.: `v0.3`) — lida do `CHANGELOG.md` pelo build; é
   link para `/changelog/`
@@ -94,12 +109,15 @@ o artboard entra depois, como registro.
 
 ## Previsto
 
+- "Esta semana" no Agora — fotos e links de até sete dias; `bin/foto` e
+  `bin/link` existem, falta o build mostrar
 - Trajetória de vida — seção do Perfil, não só profissional
 - Blog — textos que eu escrever, cada um com sua data e seu endereço, listados
   numa página. A tubulação markdown → HTML existe desde a v0.3 (`bin/build`);
   falta generalizar o template e decidir o índice dos textos
-- Stack e ferramentas — não como seção própria (vira inventário); a stack
-  aparece dentro da prosa de "Hoje"
+- Stack e ferramentas — não como seção própria (vira inventário); ferramenta
+  em uso aparece na prosa, e ferramenta que estou aprendendo é objetivo do
+  Agora
 - PDF gerado pelo CI a partir da página, se algum dia um processo exigir
   arquivo de verdade
 
@@ -174,3 +192,14 @@ O registro A do WebsiteBuilder da GoDaddy foi removido. Os registros NS, SOA,
 | 2026-12-28 | Trabalho sai do ar antes de ser refeita, e a navegação sai junto | O Diego não gosta da seção como está e quer reformulá-la por completo; navegação com um item só não leva a lugar nenhum |
 | 2026-12-28 | Trajetória profissional, curta, no fim da Trabalho; trajetória de vida no Perfil, depois | A versão antiga gastava quase metade do texto no Professor Noslen e espremia o presente. São duas perguntas diferentes: o que já fiz, e quem sou |
 | 2026-12-28 | "Arquiteto de Produtos e Sistemas" no lugar de "Arquiteto de Soluções com IA"; a IA fica subentendida | IA não é mais diferencial. Pelo mesmo motivo, a Trabalho não tem seção sobre o Claude: é ferramenta, não trabalho |
+| 2026-12-28 | Agora (`/now`) organizado pelo trabalho contínuo (rotina, responsabilidade, objetivo), não por áreas | As três categorias envelhecem em ritmos diferentes (semanas, meses, anos); por área, a página inteira envelhece de uma vez |
+| 2026-12-28 | Ordem do vivo para o estável: Esta semana, Rotina, Objetivo, Responsabilidade | Quem chega vê primeiro o que está acontecendo; o que não muda fica no fim, como base |
+| 2026-12-28 | "Esta semana" não é uma quarta categoria: é a prova das rotinas | Fotos, links e assuntos são o que as rotinas produziram nos últimos dias; sem isso, a página seria só declaração |
+| 2026-12-28 | Objetivos sempre pessoais; o profissional entra pela ótica pessoal, com uma medida e sem prazo obrigatório | A página é minha e não pode depender do ok dos sócios; metas e pilotos do Dr Paws seguem fora, como na Trabalho |
+| 2026-12-28 | A família abre a Responsabilidade | O plano era deixá-la só nas fotos e na prosa; no rascunho do Diego ela é a própria responsabilidade |
+| 2026-12-28 | Foto e link vencem em sete dias, pelo build; foto pela data em que foi tirada (EXIF) ou, sem EXIF, pela data em que foi postada; um build agendado por dia | A regra "nada com mais de uma semana" é mecânica, não disciplina; sem o agendamento, uma foto velha ficaria no ar até o próximo push, e com um semanal ficaria até quase 14 dias |
+| 2026-12-28 | Foto entra no repositório sem metadados; o original fica em `media/`, fora do git | O repositório é público e o histórico é permanente; foto de celular carrega GPS no EXIF |
+| 2026-12-28 | Carrossel em CSS (`scroll-snap`), sem JavaScript e sem passar sozinho; link, não embed | O site não tem JS; carrossel automático é vocabulário de empresa, e embed carrega script de terceiros |
+| 2026-12-28 | Atualizar o Agora não gera versão; a data do topo vem do último commit nas fontes da página | A versão é o nascimento da página; depois é conteúdo. Data escrita à mão vira mentira em duas semanas |
+| 2026-12-28 | Fotos e links processados pelo Claude com scripts do repositório (`bin/foto`, `bin/link`) e skills (`/foto`, `/link`), a partir de `media/inbox/` e de links colados numa sessão dedicada; o conteúdo do Agora é commitado e enviado pelo Claude logo depois, sem `/commit` | Uma sessão nova não tem a memória da conversa; procedimento em código faz igual sempre. Agilidade na manutenção semanal; versão do site continua exigindo `/commit` |
+| 2026-12-28 | Agora entra na navegação; a primeira versão vai direto para o HTML e o artboard fica para as fotos | Fala de mim, como Perfil e Trabalho. Só com texto, a página usa o vocabulário que já existe; as fotos é que são novidade |

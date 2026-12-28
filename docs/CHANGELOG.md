@@ -7,6 +7,14 @@
 
 O que mudou por aqui, versão a versão. A versão do rodapé é sempre a mais recente desta lista.
 
+## v0.5 — 28 de dezembro de 2026
+
+Página nova: Agora, em <https://dlld.me/now/>.
+
+- No que estou focado neste ponto da vida: o que se mede e o que nunca
+  acaba
+- Agora entra na navegação, ao lado de Perfil e Trabalho
+
 ## v0.4 — 28 de dezembro de 2026
 
 Página Trabalho refeita, em <https://dlld.me/trabalho/>.

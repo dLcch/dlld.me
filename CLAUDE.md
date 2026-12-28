@@ -19,7 +19,7 @@ Não há testes nem lint. A conferência é o build passar e a página renderiza
 ## Como o build funciona (`bin/build`)
 
 1. **Copia o que vai pro ar** para `_site/` (apagado e recriado): `CNAME`, `assets/` e os `*.html` que o git conhece (`git ls-files --cached --others --exclude-standard`), exceto os que estão nas pastas de matéria-prima (`content`, `media`, `design`, `docs`, `templates`, `bin`). Um `.html` ignorado pelo `.gitignore` ou dentro dessas pastas não é publicado.
-2. **Gera páginas a partir de markdown**, listadas em `PAGINAS` (hoje só `docs/CHANGELOG.md` → `templates/changelog.html` → `/changelog/`). O markdown vira HTML, comentários `<!-- -->` são descartados (são notas de produção), e uma transformação nomeada (`TRANSFORMACOES`) dá a forma da página antes de entrar no `{{CONTENT}}` do template. Não existe `changelog/index.html` no repositório.
+2. **Gera páginas a partir de markdown**, listadas em `PAGINAS` (`docs/CHANGELOG.md` → `templates/changelog.html` → `/changelog/`; `content/now.md` → `templates/now.html` → `/now/`). O markdown vira HTML, comentários `<!-- -->` são descartados (são notas de produção), e uma transformação nomeada (`TRANSFORMACOES`) dá a forma da página antes de entrar no `{{CONTENT}}` do template. Não existe `changelog/index.html` no repositório.
 3. **Injeta placeholders** em todos os HTML de `_site/`: `{{VERSION}}` (primeira entrada datada de `docs/CHANGELOG.md`), `{{UPDATED_AT}}`, `{{UPDATED_AT_ISO}}`, `{{YEAR}}` (data do último commit, fuso de São Paulo). Se sobrar qualquer `{{...}}`, o build falha.
 
 Consequências:
@@ -29,9 +29,9 @@ Consequências:
 
 ## Estrutura e convenções
 
-- Páginas no ar: `index.html` (Perfil), `trabalho/index.html` (Trabalho), `/changelog/` (gerada). Cabeçalho e rodapé são **duplicados à mão** entre `index.html`, `trabalho/index.html` e `templates/changelog.html`: mudar em um exige mudar nos três.
+- Páginas no ar: `index.html` (Perfil), `trabalho/index.html` (Trabalho), `/changelog/` e `/now/` (geradas). Cabeçalho e rodapé são **duplicados à mão** entre `index.html`, `trabalho/index.html`, `templates/changelog.html` e `templates/now.html`: mudar em um exige mudar nos quatro.
 - Caminhos de assets são sempre **relativos** (`assets/...` na raiz, `../assets/...` nas subpáginas); absolutos quebram no endereço alternativo `dlcch.github.io/dlld.me/`.
-- Navegação: `Perfil` e `Trabalho`, página atual com `aria-current="page"`. O changelog **não** entra na navegação; o acesso é pela versão no rodapé, que é link para `/changelog/`.
+- Navegação: `Perfil`, `Trabalho` e `Agora`, página atual com `aria-current="page"`. O changelog **não** entra na navegação; o acesso é pela versão no rodapé, que é link para `/changelog/`.
 - CSS único em `assets/css/main.css` (inclui a folha de impressão; não há currículo em PDF para download).
 - `content/*.md` é a fonte da verdade da copy (texto antes de virar HTML), e não é publicado. `content/trabalho.md` traz no fim as regras da copy (só datas confirmadas, sem ranking, assuntos que ficam de fora): respeitá-las ao mexer em texto.
 - `docs/branding.md` registra paleta e tipografia com os mesmos valores das variáveis de `assets/css/main.css`. Se mudar um, mude o outro.
@@ -54,10 +54,19 @@ Consequências:
 
 ## Commits
 
-- Commit só quando o Diego chamar `/commit`. Nunca push: o push na `main` publica o site.
+- Commit só quando o Diego chamar `/commit`. Nunca push: o push na `main` publica o site. Única exceção: o conteúdo do Agora, abaixo.
 - Conventional Commits: `tipo(escopo opcional): descrição`. Tipo em inglês (`feat`, `fix`, `docs`, `refactor`, `chore`). Descrição em português, começando com verbo no presente ("adiciona", "corrige"), minúscula, sem ponto final, até ~50 caracteres. Corpo opcional, separado por uma linha em branco, explicando o porquê.
 - O commit que publica uma versão também segue o padrão (ex.: `docs: publica a v0.4`). Commits anteriores a 2026-11-06 estão em formato livre e ficam como estão.
 - Item do `BACKLOG.md` entregue sai do arquivo junto com a entrega; os dois vão no mesmo commit.
+
+### Conteúdo do Agora (`/now`)
+
+Fotos, links e assuntos (`/foto`, `/link`) são commitados logo depois de processados, sem `/commit`, com o tipo `now`: `now: adiciona duas fotos`. Na sessão semanal do Agora, o Claude também faz o push.
+
+- Só entram no commit `assets/img/now/`, `content/now-links.md` e `content/now.md`. Template, CSS, build e docs seguem a regra normal.
+- Antes do push, `git log origin/main..HEAD --oneline`: se houver qualquer commit que não seja `now:`, não envie; avise o Diego, porque o push publicaria trabalho dele junto.
+- Se o push falhar por falta de credencial, não contorne: diga que o commit está pronto para ele enviar.
+- Não gera versão nem entra no changelog.
 
 ## Infraestrutura
 

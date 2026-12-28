@@ -5,7 +5,7 @@ Site pessoal de Diego Domingues.
 ## Como isso funciona
 
 Vai pro ar o que `bin/build` monta em `_site/`: as páginas (`*.html`),
-as páginas geradas a partir de markdown (hoje, só o changelog), `assets/`
+as páginas geradas a partir de markdown (o changelog e o Agora), `assets/`
 e o `CNAME`. O que está em `content/`, `media/`, `design/`, `docs/` e
 `templates/` é matéria-prima e fica de fora.
 
@@ -15,6 +15,8 @@ trabalho/       a página Trabalho
 CNAME           amarra o domínio dlld.me ao GitHub Pages
 assets/         css, imagens otimizadas e fontes que as páginas carregam
 bin/build       monta o site: copia as páginas, gera as de markdown, injeta versão e data
+bin/foto        prepara as fotos de media/inbox/ para o Agora (precisa de Pillow e pillow-heif)
+bin/link        acrescenta um link ao Agora
 templates/      esqueleto HTML das páginas geradas (um por página)
 content/        a copy em markdown — fonte da verdade dos textos
 docs/           changelog (vira /changelog/ no ar), mapa de estrutura, branding, journal
