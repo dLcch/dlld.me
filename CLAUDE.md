@@ -29,10 +29,10 @@ Consequências:
 
 ## Estrutura e convenções
 
-- Páginas no ar: `index.html` (Perfil), `trabalho/index.html` (Trabalho), `/changelog/` (gerada). Cabeçalho e rodapé são **duplicados à mão** entre `index.html`, `trabalho/index.html` e `templates/changelog.html`: mudar em um exige mudar nos três.
+- Páginas no ar: `index.html` (Perfil) e `/changelog/` (gerada). A Trabalho saiu do ar em 28/12/2026 para ser refeita (ver `docs/estrutura.md`). Cabeçalho e rodapé são **duplicados à mão** entre `index.html` e `templates/changelog.html`: mudar em um exige mudar no outro.
 - Caminhos de assets são sempre **relativos** (`assets/...` na raiz, `../assets/...` nas subpáginas); absolutos quebram no endereço alternativo `dlcch.github.io/dlld.me/`.
-- Navegação: `Perfil` e `Trabalho`, página atual com `aria-current="page"`. O changelog **não** entra na navegação; o acesso é pela versão no rodapé, que é link para `/changelog/`.
-- CSS único em `assets/css/main.css` (inclui a folha de impressão; a página Trabalho é o currículo, não há PDF para download).
+- Navegação: nenhuma enquanto houver uma seção só; quando voltar, `<nav class="site-nav">` com a página atual em `aria-current="page"`. O changelog **não** entra na navegação; o acesso é pela versão no rodapé, que é link para `/changelog/`.
+- CSS único em `assets/css/main.css` (inclui a folha de impressão e os estilos da antiga página Trabalho).
 - `content/*.md` é a fonte da verdade da copy (texto antes de virar HTML), e não é publicado. `content/trabalho.md` traz no fim as regras da copy (só datas confirmadas, sem ranking, assuntos que ficam de fora): respeitá-las ao mexer em texto.
 - `docs/branding.md` registra paleta e tipografia com os mesmos valores das variáveis de `assets/css/main.css`. Se mudar um, mude o outro.
 - `docs/estrutura.md` é o mapa do site e o registro de decisões (tabela "Decisões tomadas"). Uma seção nova entra lá antes de virar código.

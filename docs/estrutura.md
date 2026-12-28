@@ -6,8 +6,9 @@ de virar código.
 ## No ar
 
 ### Cabeçalho
-Marca textual `dlld.me` e, desde a v0.2, a navegação: `Perfil` e
-`Trabalho`, a página atual marcada.
+Só a marca textual `dlld.me`. A navegação da v0.2 (`Perfil` e `Trabalho`)
+saiu em 28/12/2026 junto com a página Trabalho; volta quando houver uma
+segunda seção.
 
 ### Perfil
 A página inicial. Único bloco de conteúdo da v0.1.
@@ -17,7 +18,11 @@ A página inicial. Único bloco de conteúdo da v0.1.
 - Apresentação (pai do Léo, marido da Fernanda, arquiteto de soluções com IA)
 - Ficha: nascimento (1987), nacionalidade, origem, local
 
-### Trabalho (v0.2)
+### Trabalho (v0.2) — fora do ar desde 28/12/2026
+**Vai ser refeita por completo.** O que segue é o registro de como ela era.
+O HTML está no histórico do git (`git show 77d718e:trabalho/index.html`) e
+a copy antiga continua em `content/trabalho.md`.
+
 Segunda página, em `/trabalho/`. A home continua sendo o "quem sou",
 pessoal e profissional convivendo; a aba é onde o profissional pode se
 estender sem transformar a home num LinkedIn.
@@ -121,6 +126,7 @@ o artboard entra depois, como registro.
 
 ## Previsto
 
+- Trabalho — reformulação completa da seção; formato e conteúdo em aberto
 - Blog — textos que eu escrever, cada um com sua data e seu endereço, listados
   numa página. A tubulação markdown → HTML existe desde a v0.3 (`bin/build`);
   falta generalizar o template e decidir o índice dos textos
@@ -197,3 +203,4 @@ O registro A do WebsiteBuilder da GoDaddy foi removido. Os registros NS, SOA,
 | 2026-09-16 | A seção de textos se chama Blog, não "Escritos" | "Escritos" não dizia o que a seção é — nem para o dono do site. Blog é a palavra que todo mundo entende; o molde que ela sugere (ritmo, feed) não muda o critério do que entra, que continua sendo "vale ser público?" |
 | 2026-09-16 | O build lista as páginas com `git ls-files`, e só então tira as pastas de matéria-prima | O `find` pegava qualquer `.html` que estivesse na pasta (sobras de sessão, `_site/` antigo); o `.gitignore` já diz o que não é do site. Publicado = versionado |
 | 2026-11-06 | Backlog, `/agora`, `/journal` e `/commit` adaptados do método do reposicionamento do Dr. Paws, com a versão como ciclo em vez de sprints | O site já tem um ciclo, a versão, com abertura ("Em andamento") e fechamento (o commit que publica); sprints com planning, review e retrospectiva pesariam mais do que o site precisa |
+| 2026-12-28 | Trabalho sai do ar antes de ser refeita, e a navegação sai junto | O Diego não gosta da seção como está e quer reformulá-la por completo; navegação com um item só não leva a lugar nenhum |

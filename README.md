@@ -11,7 +11,6 @@ e o `CNAME`. O que está em `content/`, `media/`, `design/`, `docs/` e
 
 ```
 index.html      a página inicial (Perfil)
-trabalho/       a página Trabalho
 CNAME           amarra o domínio dlld.me ao GitHub Pages
 assets/         css, imagens otimizadas e fontes que as páginas carregam
 bin/build       monta o site: copia as páginas, gera as de markdown, injeta versão e data

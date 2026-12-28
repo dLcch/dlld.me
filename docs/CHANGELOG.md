@@ -7,6 +7,13 @@
 
 O que mudou por aqui, versão a versão. A versão do rodapé é sempre a mais recente desta lista.
 
+## Em andamento
+
+A página Trabalho saiu do ar para ser refeita.
+
+- Sem ela, a navegação do cabeçalho também sai: por enquanto o site é o
+  Perfil
+
 ## v0.3 — 16 de setembro de 2026
 
 Changelog público, em <https://dlld.me/changelog/>.
@@ -18,7 +25,7 @@ Changelog público, em <https://dlld.me/changelog/>.
 
 ## v0.2 — 16 de setembro de 2026
 
-Segunda página: Trabalho, em <https://dlld.me/trabalho/>.
+Segunda página: Trabalho, em `/trabalho/`.
 
 - Página `/trabalho/`: o que faço hoje, como cheguei aqui (três entradas,
   em narrativa) e links
