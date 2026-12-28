@@ -1,69 +1,46 @@
 # Trabalho
 
-Sou arquiteto de soluções com IA. Meu trabalho envolve desenvolver produtos, desenhar sistemas e organizar sua construção.
+Estou construindo uma camada de inteligência para a rotina veterinária: uma ferramenta útil tanto para quem atende quanto para quem administra.
 
-Antes de chegar aqui, fui produtor audiovisual e cofundador do Professor Noslen. Ajudei a construir o canal, a plataforma de estudos e a operação por trás dos dois. Quando vendi minha participação, em 2022, o canal tinha cerca de 4,5 milhões de inscritos.
-
-## Hoje
-
-Sou sócio-fundador da RDR Sistemas de IA, ao lado do meu irmão, Renan, e do Rosa, amigo de infância. Nosso principal produto é o Dr Paws, um software que usa inteligência artificial para apoiar o trabalho clínico de médicos-veterinários.
-
-A ideia surgiu em conversas com a Fernanda, minha esposa, que é cirurgiã veterinária. Eu já vinha estudando e experimentando com IA. Conhecer as dificuldades que ela encontrava no dia a dia deu uma direção ao que eu queria construir.
-
-Minha atuação está na concepção do produto e na arquitetura dos sistemas: entender o problema, definir o que precisa ser construído e como as partes vão funcionar juntas.
-
-Hoje, o Dr Paws é nosso único produto em produção. Também temos outras soluções em desenvolvimento e ferramentas que já usamos internamente. O objetivo é fazer o Dr Paws crescer e usar o que construímos nessas diferentes frentes como base para novos produtos.
+Ela se chama Dr Paws. A ideia surgiu em conversas com a Fernanda, minha esposa, que é cirurgiã veterinária. Hoje é o principal produto da RDR Sistemas de IA, empresa que tenho com meu irmão, Renan, e com o Rosa, amigo de infância.
 
 [Conheça o Dr Paws](https://drpaws.com.br/lp/anamnese)
 
-## Como cheguei aqui
+## Descobrir o que construir
 
-### Os primeiros trabalhos
+Boa parte do meu trabalho é descobrir o que essa ferramenta precisa ser. Converso com veterinários e gestores, coloco pilotos para rodar, recebo feedback, erro e ajusto.
 
-Comecei aos 14 anos na Projeção Áudio e Vídeo, empresa de eventos do meu pai e do meu tio. Levava documentos, descontava cheques, enrolava cabos e ajudava a montar equipamentos. Com o tempo, passei a operar câmeras, fazer cortes de imagem nas transmissões ao vivo e editar os vídeos dos eventos.
+## Começar pelo mais difícil
 
-Aos 19, fui morar na Nova Zelândia. Durante dois anos e meio, trabalhei como ajudante de pedreiro, caixa de supermercado, lavador de pratos e no cultivo de kiwi. Voltei ao Brasil em 2009 e reassumi o trabalho na Projeção, dessa vez responsável pela captação e edição de vídeo.
+Nosso foco são os hospitais veterinários públicos, onde a demanda é mais exigente. Se o Dr Paws funcionar bem ali, vai estar pronto para o resto da veterinária.
 
-### Salamandras Áudio e Vídeo · 2010
+## Fazer acontecer
 
-Em março de 2010, abri minha própria produtora. Continuei atendendo a empresa do meu pai e fui atrás de outros clientes. Produzi vídeos para construção, medicina, estética, culinária, música e eventos corporativos.
+Cuido da concepção do produto, da arquitetura e da equipe: desenvolvedores, veterinários, gestores e vendedores.
 
-A educação foi ganhando espaço entre esses trabalhos. Professores e cursinhos se tornaram meus clientes mais recorrentes, e passei a produzir cada vez mais videoaulas, gravadas e ao vivo. Minha parte preferida era comandar a mesa de corte nas transmissões.
+## Antes disso
 
-### Professor Noslen · 2015–2022
+Comecei aos 14 anos, enrolando cabos na empresa de eventos do meu pai e do meu tio, e ali passei a operar câmera, cortar imagem ao vivo e editar vídeo. Em 2010, depois de um tempo na Nova Zelândia, abri minha própria produtora.
 
-A ideia do canal surgiu depois de eu ajudar o Noslen, um amigo de longa data, a carregar uma geladeira. Na conversa depois do trabalho, juntamos o que cada um fazia: ele ensinava português; eu produzia videoaulas. Decidimos criar um canal para quem se preparava para o Enem e os vestibulares.
-
-Produzi o piloto em 2015 e criei um formato visual próprio, feito sob medida para as explicações do Noslen. Em 2016, começamos a publicar toda semana, acompanhando o calendário escolar.
-
-Eu respondia pela estratégia e por toda a operação do projeto: planejamento de conteúdo, produção, edição, divulgação e gestão do negócio. Era minha responsabilidade transformar as aulas em um produto e estruturar o trabalho necessário para o canal crescer.
-
-Em 2017, decidi ampliar o projeto com uma plataforma de estudos. Foi o maior risco da minha trajetória profissional: defini a proposta, abri a pré-venda antes de ter o produto desenvolvido e reinvesti todo o valor arrecadado em marketing. Havia uma data de lançamento anunciada e poucos meses para construir tudo, sem experiência prévia em desenvolvimento de software.
-
-Reuni programadores, professoras e profissionais de design para entregar o que havíamos prometido: software, aulas, apostilas, exercícios e simulados. Coordenei todas essas frentes, da formação da equipe e do desenvolvimento da plataforma à produção do conteúdo e à entrega ao aluno.
-
-Lançamos em março de 2018. Na manhã seguinte, havia mais de duzentos e-mails de reclamação na minha caixa de entrada. Passei um mês resolvendo problema por problema com os programadores, devolvendo o dinheiro de quem pedia e dando suporte a quem ficou. Conseguimos estabilizar a plataforma e transformá-la em uma frente forte e saudável do negócio.
-
-Foi a construção da plataforma que deu origem à equipe que passou a sustentar o projeto inteiro, com profissionais de conteúdo, design, edição, suporte e marketing. Estruturei os processos e as responsabilidades de cada área, e o canal e a plataforma passaram a crescer com uma operação organizada e duas fontes de receita.
-
-Em 2022, vendi minha participação. Depois dessa saída, me dediquei a estudar e experimentar com inteligência artificial, caminho que levou ao trabalho que faço hoje.
-
-## Links
-
-[GitHub](https://github.com/dLcch) · [Dr Paws](https://drpaws.com.br/lp/anamnese)
+Professores e cursinhos viraram meus principais clientes. Daí veio o Professor Noslen, canal de português que cofundei e levei a ser um dos maiores do segmento no YouTube, com cerca de 4,5 milhões de inscritos. Em 2022, vendi minha participação e fui estudar inteligência artificial.
 
 <!--
 NOTAS DE PRODUÇÃO — NÃO EXIBIR NA PÁGINA
 
-- Segunda página do site, em /trabalho/. Prevista para a v0.2.
-- Abertura breve, trabalho atual e trajetória narrativa, nesta ordem.
-- A página funciona como currículo. Não há PDF separado para download; a folha de estilo de impressão deve permitir salvar uma versão limpa em PDF.
-- Os primeiros trabalhos usam idades e a volta confirmada em 2009. Os anos de início da Projeção e da experiência na Nova Zelândia não foram deduzidos.
-- 2022 é o ano de saída do Professor Noslen, não uma data confirmada de fundação da RDR. Não atribuir à RDR uma data de fundação sem confirmação.
-- Cerca de 4,5 milhões de inscritos é o número relatado pelo Diego para a sua saída. Não acrescentar ranking de maior canal sem apuração.
-- A descrição da atuação atual sintetiza o posicionamento de arquiteto de soluções. Validar a formulação com o Diego antes de publicar; o relato não detalha responsabilidades técnicas do dia a dia.
-- A copy não especifica início pela anamnese: isso estava marcado como dedução na versão anterior.
-- O Dr Paws é o principal produto da RDR e o único em produção. Há também outras soluções em desenvolvimento e ferramentas em uso interno, conforme esclarecimento do Diego.
-- Inserir LinkedIn quando a URL for fornecida. Não há URL confirmada no material.
-- O relato completo do encerramento da sociedade e a viagem à Itália não fazem parte desta copy profissional.
+- Copy aprovada pelo Diego em 28/12/2026. A versão anterior, da v0.2, está
+  no histórico do git (commit 77d718e).
+- ANTES DE PUBLICAR: Renan e Rosa precisam concordar com o foco em
+  hospitais públicos aparecer.
+- O foco é o presente. A trajetória é só profissional e curta; a de vida
+  vai para o Perfil, depois.
+- Só datas confirmadas; nada deduzido de idade. Não atribuir à RDR uma data
+  de fundação sem confirmação.
+- "Um dos maiores do segmento", nunca "o maior": conferido em 28/12/2026
+  contra outros canais (Social Blade, vidIQ). O "maior do mundo" vem da
+  descrição do próprio canal. Os 4,5 milhões na saída são relato do Diego.
+- Hospitais públicos: não usar "laboratório" nem "estressar"; o gestor pode
+  ler como teste em cima dele.
+- Ficam de fora: a fase de vendas, metas e nomes de pilotos do Dr Paws, o
+  encerramento da sociedade no Noslen, a viagem à Itália.
+- Sem seção sobre o Claude ou IA: é ferramenta, não trabalho.
 -->

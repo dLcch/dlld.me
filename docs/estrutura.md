@@ -6,67 +6,35 @@ de virar código.
 ## No ar
 
 ### Cabeçalho
-Só a marca textual `dlld.me`. A navegação da v0.2 (`Perfil` e `Trabalho`)
-saiu em 28/12/2026 junto com a página Trabalho; volta quando houver uma
-segunda seção.
+Marca textual `dlld.me` e a navegação: `Perfil` e `Trabalho`, a página
+atual marcada.
 
 ### Perfil
 A página inicial. Único bloco de conteúdo da v0.1.
 
 - Foto
 - Nome
-- Apresentação (pai do Léo, marido da Fernanda, arquiteto de soluções com IA)
+- Apresentação (pai do Léo, marido da Fernanda, arquiteto de produtos e sistemas)
 - Ficha: nascimento (1987), nacionalidade, origem, local
 
-### Trabalho (v0.2) — fora do ar desde 28/12/2026
-**Vai ser refeita por completo.** O que segue é o registro de como ela era.
-O HTML está no histórico do git (`git show 77d718e:trabalho/index.html`) e
-a copy antiga continua em `content/trabalho.md`.
+### Trabalho (v0.4)
+Segunda página, em `/trabalho/`. Foco no que estou construindo hoje. Copy em
+`content/trabalho.md`, aprovada em 28/12/2026. Nesta ordem:
 
-Segunda página, em `/trabalho/`. A home continua sendo o "quem sou",
-pessoal e profissional convivendo; a aba é onde o profissional pode se
-estender sem transformar a home num LinkedIn.
+- **Abertura** — o que estou construindo (Dr Paws), a origem, a empresa e os
+  sócios, com link para o Dr Paws
+- **Descobrir o que construir**, **Começar pelo mais difícil**, **Fazer
+  acontecer** — como o trabalho anda
+- **Antes disso** — trajetória só profissional, em dois parágrafos; o
+  Professor Noslen é uma menção
 
-Copy em `content/trabalho.md` (revisada em 16/09/2026). Nesta ordem:
+As regras da copy estão no fim do próprio `trabalho.md`. Não existe
+currículo para download; a folha de impressão (`@media print`) resolve quem
+precisar de um PDF. Foi direto para o HTML, com prévia em imagem aprovada
+antes; os artboards da Trabalho no canvas ainda são os da v0.2.
 
-- **Abertura** — dois parágrafos: o que sou hoje (arquiteto de soluções
-  com IA) e de onde venho (produtor audiovisual, cofundador do Professor
-  Noslen, saída em 2022 com ~4,5 milhões de inscritos)
-- **Hoje** — RDR Sistemas de IA (sócios: Renan, irmão, e Rosa, amigo de
-  infância); Dr Paws como principal produto e único em produção; origem
-  nas conversas com a Fernanda; a atuação (concepção de produto e
-  arquitetura de sistemas); outras soluções em desenvolvimento; link para
-  o Dr Paws
-- **Como cheguei aqui** — trajetória narrativa em três entradas:
-  *Os primeiros trabalhos* (Projeção Áudio e Vídeo aos 14, Nova Zelândia
-  aos 19, volta em 2009), *Salamandras Áudio e Vídeo · 2010* e
-  *Professor Noslen · 2015–2022*
-- **Links** — GitHub e Dr Paws; LinkedIn entra quando houver URL
-
-Regras da copy, registradas no rodapé do próprio `trabalho.md`: só datas
-confirmadas (2009, 2010, 2015, 2016, 2018, 2022 — sem anos deduzidos de
-idade e sem data de fundação da RDR); "cerca de 4,5 milhões" sem ranking;
-o encerramento da sociedade e a viagem à Itália ficam fora.
-
-Não existe currículo para download. A página é o currículo, sempre atual;
-a folha de estilo de impressão (`@media print`) resolve quem precisar de
-um PDF, com a data do rodapé impressa junto.
-
-O que a v0.2 mudou fora da página nova:
-
-- A navegação existe: `Perfil` e `Trabalho` no `<nav>` das duas páginas,
-  a atual marcada com `aria-current="page"`
-- O site tem dois HTMLs; cabeçalho e rodapé ficam duplicados (aceitável
-  com duas páginas, vira problema com cinco)
-- O workflow monta `_site/` só com as páginas, `assets/` e `CNAME`, e
-  injeta a data em todos os `*.html`
-- Em `/trabalho/index.html` os assets ficam em `../assets/`
-- Folha de impressão (`@media print`) no `main.css`, para as duas páginas
-
-`docs/branding.md` foi reescrito como registro do que está no ar (paleta,
-tipografia, marca, foto, tom), em vez de pendência.
-
-Processo usado: copy em `content/` → artboard no Claude Design → HTML.
+A versão da v0.2, com a trajetória longa, foi ao ar em 16/09/2026 e saiu em
+28/12/2026. Está no histórico do git (`git show 77d718e:trabalho/index.html`).
 
 ### Changelog (v0.3)
 Terceira página, em `/changelog/`: o histórico de versões, público. A
@@ -126,7 +94,7 @@ o artboard entra depois, como registro.
 
 ## Previsto
 
-- Trabalho — reformulação completa da seção; formato e conteúdo em aberto
+- Trajetória de vida — seção do Perfil, não só profissional
 - Blog — textos que eu escrever, cada um com sua data e seu endereço, listados
   numa página. A tubulação markdown → HTML existe desde a v0.3 (`bin/build`);
   falta generalizar o template e decidir o índice dos textos
@@ -204,3 +172,5 @@ O registro A do WebsiteBuilder da GoDaddy foi removido. Os registros NS, SOA,
 | 2026-09-16 | O build lista as páginas com `git ls-files`, e só então tira as pastas de matéria-prima | O `find` pegava qualquer `.html` que estivesse na pasta (sobras de sessão, `_site/` antigo); o `.gitignore` já diz o que não é do site. Publicado = versionado |
 | 2026-11-06 | Backlog, `/agora`, `/journal` e `/commit` adaptados do método do reposicionamento do Dr. Paws, com a versão como ciclo em vez de sprints | O site já tem um ciclo, a versão, com abertura ("Em andamento") e fechamento (o commit que publica); sprints com planning, review e retrospectiva pesariam mais do que o site precisa |
 | 2026-12-28 | Trabalho sai do ar antes de ser refeita, e a navegação sai junto | O Diego não gosta da seção como está e quer reformulá-la por completo; navegação com um item só não leva a lugar nenhum |
+| 2026-12-28 | Trajetória profissional, curta, no fim da Trabalho; trajetória de vida no Perfil, depois | A versão antiga gastava quase metade do texto no Professor Noslen e espremia o presente. São duas perguntas diferentes: o que já fiz, e quem sou |
+| 2026-12-28 | "Arquiteto de Produtos e Sistemas" no lugar de "Arquiteto de Soluções com IA"; a IA fica subentendida | IA não é mais diferencial. Pelo mesmo motivo, a Trabalho não tem seção sobre o Claude: é ferramenta, não trabalho |

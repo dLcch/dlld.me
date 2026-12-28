@@ -25,7 +25,7 @@ Brasileiro, nascido em **Curitiba/PR**, morando em **Palhoça/SC**.
 Texto aprovado para a v0.1:
 
 > Pai do Léo, marido da Fernanda.
-> Arquiteto de Soluções com IA — construo sistemas que resolvem problemas
+> Arquiteto de Produtos e Sistemas — construo ferramentas que resolvem problemas
 > reais de operação.
 >
 > *Aqui fica o que eu achar que vale ser público.*

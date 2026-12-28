@@ -7,12 +7,14 @@
 
 O que mudou por aqui, versão a versão. A versão do rodapé é sempre a mais recente desta lista.
 
-## Em andamento
+## v0.4 — 28 de dezembro de 2026
 
-A página Trabalho saiu do ar para ser refeita.
+Página Trabalho refeita, em <https://dlld.me/trabalho/>.
 
-- Sem ela, a navegação do cabeçalho também sai: por enquanto o site é o
-  Perfil
+- O foco passa a ser o que estou construindo hoje; a trajetória
+  profissional fica no fim, em dois parágrafos
+- No Perfil, a apresentação passa a dizer "Arquiteto de Produtos e
+  Sistemas"
 
 ## v0.3 — 16 de setembro de 2026
 

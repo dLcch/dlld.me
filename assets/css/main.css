@@ -183,6 +183,7 @@ img { max-width: 100%; }
 /* Abertura sem foto: só texto, em coluna */
 .intro--text { flex-direction: column; gap: 22px; max-width: 640px; }
 .intro--text .lede { max-width: none; }
+.intro--text .prose__link { margin: 0; }
 
 .body {
   margin: 0;
