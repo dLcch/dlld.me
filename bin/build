@@ -26,6 +26,7 @@ Precisa de python3 (3.9+), git e do pacote `markdown`
 (python3 -m pip install markdown). Sem framework, sem config.
 """
 
+import hashlib
 import html
 import json
 import os
@@ -356,6 +357,19 @@ def injetar_versao_e_data():
         sys.exit("bin/build: placeholder não substituído:\n  " + "\n  ".join(sobras))
 
 
+def carimbar_css():
+    """Põe no endereço do CSS um código do conteúdo dele (main.css?v=...).
+    Sem isso, quem já visitou o site recebe o HTML novo com o CSS antigo do
+    cache, e a página aparece quebrada logo depois de cada publicação."""
+    codigo = hashlib.sha256((SITE / "assets/css/main.css").read_bytes()).hexdigest()[:8]
+    for pagina in SITE.rglob("*.html"):
+        texto = pagina.read_text(encoding="utf-8")
+        if texto.count('assets/css/main.css"') != 1:
+            sys.exit(f"bin/build: {pagina.relative_to(SITE)} deveria carregar o main.css uma vez")
+        pagina.write_text(
+            texto.replace('assets/css/main.css"', f'assets/css/main.css?v={codigo}"'), encoding="utf-8")
+
+
 # -----------------------------------------------------------------------------
 
 if __name__ == "__main__":
@@ -366,4 +380,5 @@ if __name__ == "__main__":
     gerar_paginas()
     print("Injetado:")
     injetar_versao_e_data()
+    carimbar_css()
     print(f"Pronto: {SITE.relative_to(RAIZ)}/")
