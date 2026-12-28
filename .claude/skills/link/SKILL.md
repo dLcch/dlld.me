@@ -4,7 +4,7 @@ description: 'Acrescenta à página Agora (/now) um link (artigo, notícia, blog
 argument-hint: "<url> [frase] | assunto: ..."
 ---
 
-Antes de tudo: `git status --short --branch` e `git pull --ff-only`. Se o pull falhar, pare e mostre o motivo.
+Antes de tudo: trabalhe no clone da nuvem (ver "Conteúdo do Agora" no `CLAUDE.md`), com `git pull --ff-only`. Se o pull falhar, pare e mostre o motivo.
 
 ## Link
 

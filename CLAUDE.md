@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## O que é
 
-Site pessoal estático (https://dlld.me), em português. Sem framework, sem gerador estático, sem `node_modules`: HTML escrito à mão + um script de build em Python (`bin/build`). Publicado no GitHub Pages a cada push na `main` (`.github/workflows/deploy.yml`, que só instala `markdown==3.10.3` e roda `bin/build`).
+Site pessoal estático (https://dlld.me), em português. Sem framework, sem gerador estático, sem `node_modules`: HTML escrito à mão + um script de build em Python (`bin/build`). Publicado no GitHub Pages a cada push na `main` (`.github/workflows/deploy.yml`, que só instala `markdown==3.10.3` e roda `bin/build`) e uma vez por dia, para tirar do Agora o que passou de 7 dias.
 
 ## Comandos
 
@@ -65,6 +65,7 @@ Fotos, links e assuntos (`/foto`, `/link`) são commitados logo depois de proces
 
 - Só entram no commit `assets/img/now/`, `content/now-links.md` e `content/now.md`. Template, CSS, build e docs seguem a regra normal.
 - Antes do push, `git log origin/main..HEAD --oneline`: se houver qualquer commit que não seja `now:`, não envie; avise o Diego, porque o push publicaria trabalho dele junto.
+- O Mac não tem credencial de push. Processe, commite e envie a partir do clone do repositório na nuvem (`add_repo` com acesso `push`); depois atualize a pasta do Mac com `git pull --ff-only`.
 - Se o push falhar por falta de credencial, não contorne: diga que o commit está pronto para ele enviar.
 - Não gera versão nem entra no changelog.
 
