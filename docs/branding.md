@@ -23,7 +23,7 @@ não só por quem é da área. Por isso o fundo é claro e a foto é colorida.
 | Valores da ficha | `--ink-value` | `#302d2a` |
 | Secundário (nav inativa, rodapé) | `--ink-muted` | `#8c857c` |
 | Rótulos | `--ink-label` | `#a8a096` |
-| Acento (links, marca, versão) | `--accent` | `#3d5f8a` (azul-tinta) |
+| Acento (links, versão) | `--accent` | `#3d5f8a` (azul-tinta) |
 | Acento no hover | `--accent-dark` | `#27436a` |
 
 O azul-tinta é o único acento. Não há modo escuro: a página declara
@@ -33,7 +33,7 @@ O azul-tinta é o único acento. Não há modo escuro: a página declara
 
 - **Newsreader** (serifada, Google Fonts): nome, apresentação, corpo de
   texto, títulos das entradas. Corpo em 17px/1.65, coluna de até 620px.
-- **IBM Plex Mono** (Google Fonts): marca, navegação, rótulos, dados da
+- **IBM Plex Mono** (Google Fonts): navegação, rótulos, dados da
   ficha, rodapé. É a fonte base do `body`.
 - Rótulos e navegação em mono maiúsculo, 11–12px, com espaçamento entre
   letras.
@@ -46,10 +46,18 @@ O azul-tinta é o único acento. Não há modo escuro: a página declara
 
 ## Marca
 
-- Marca textual `dlld.me`, das iniciais de **D**iego **L**ucchin **L**opes
-  **D**omingues: mono 13px, peso 500, maiúscula, em azul-tinta.
-- Favicon (`assets/img/favicon.svg`): um "d" serifado em azul-tinta sobre
-  o off-white.
+- Logo (`assets/img/logo.svg`): um cubo com as iniciais de **D**iego
+  **L**ucchin **L**opes **D**omingues no espaço negativo. O cubo aparece
+  primeiro; as letras ficam para quem reparar.
+- Sempre em tinta (`#191716`) sobre fundo claro, ou em off-white
+  (`#f7f5f1`) sobre fundo escuro. Nunca em azul-tinta, que no site é cor
+  de link.
+- Sem "dlld.me" escrito ao lado: o texto entrega as iniciais.
+- No cabeçalho, 44px de altura (38px no celular).
+- Ícone da aba (`favicon.svg`): o mesmo desenho, que clareia quando o
+  sistema está no modo escuro. `favicon.ico` (32px, com fundo) é a reserva
+  para navegador que não lê SVG. Em 16px as letras não se leem; fica o cubo.
+- Ícone do celular: `apple-touch-icon.png` (180px, sobre o off-white).
 
 ## Foto
 
@@ -59,8 +67,9 @@ fallback JPG) em `assets/img/`.
 
 ## Compartilhamento (Open Graph)
 
-Não há imagem de compartilhamento própria. Todas as páginas usam a foto
-(`assets/img/diego-800.jpg`) com `twitter:card` `summary`.
+Todas as páginas usam o mesmo cartão, `assets/img/cartao.png` (1200×630):
+logo e nome sobre o off-white, com `twitter:card` `summary_large_image`.
+Sem o endereço, que os aplicativos já costumam mostrar.
 
 ## Tom de voz
 

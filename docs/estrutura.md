@@ -6,8 +6,8 @@ de virar código.
 ## No ar
 
 ### Cabeçalho
-Marca textual `dlld.me` e a navegação: `Perfil` e `Trabalho`, a página
-atual marcada.
+O logo, que leva ao Perfil, e a navegação: `Perfil`, `Trabalho` e `Agora`, a
+página atual marcada.
 
 ### Perfil
 A página inicial. Único bloco de conteúdo da v0.1.
@@ -206,3 +206,6 @@ O registro A do WebsiteBuilder da GoDaddy foi removido. Os registros NS, SOA,
 | 2026-12-28 | Rotina aparece antes de ter conteúdo, como "Em desenvolvimento" | Sem ela, o trabalho contínuo fica com uma perna faltando |
 | 2026-12-28 | "Esta semana" aprovada sobre a página renderizada, sem artboard antes | O render com as fotos reais mostrou mais do que um artboard mostraria; o canvas fica para registro |
 | 2026-12-28 | Foto de criança sem camisa ou de quem não sabe que vai aparecer fica fora do Agora | O repositório é público e o histórico é permanente |
+| 2026-12-28 | O logo substitui o texto "dlld.me" no cabeçalho, sozinho e em preto | O cubo aparece primeiro e as iniciais são descoberta; o texto ao lado as entrega. Em azul, pareceria link |
+| 2026-12-28 | O ícone da aba usa o desenho original, sem versão simplificada para 16px | Nesse tamanho as letras somem, mas o cubo ainda se reconhece |
+| 2026-12-28 | Cartão de compartilhamento com logo e nome, no lugar da foto e sem o endereço | O link compartilhado mostrava a foto crua; o endereço entregaria as iniciais ao lado do logo |

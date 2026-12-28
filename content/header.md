@@ -1,9 +1,6 @@
 # Cabeçalho
 
-Marca textual, discreta, alinhada à esquerda.
+O logo, alinhado à esquerda, leva ao Perfil. À direita, a navegação:
+Perfil, Trabalho e Agora.
 
-**Texto:** `dlld.me`
-
-Sem navegação na v0.1 — não há segunda seção para onde ir.
-O `<nav>` existe no HTML, vazio e comentado, para não precisar refazer
-a estrutura quando houver.
+**Texto alternativo do logo:** `dlld.me`

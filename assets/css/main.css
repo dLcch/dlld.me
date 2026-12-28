@@ -48,18 +48,13 @@ img { max-width: 100%; }
 /* Cabeçalho */
 
 .site-header {
-  padding: 26px var(--gutter);
+  padding: 20px var(--gutter);
   border-bottom: 1px solid var(--rule);
 }
 
-.brand {
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--accent);
-  border-bottom: 0;
-}
+/* O logo, desde a v0.7. */
+.brand { flex-shrink: 0; border-bottom: 0; }
+.brand img { display: block; width: auto; height: 44px; }
 
 /* Navegação: existe desde a v0.2, quando o site ganhou a segunda página.
    A página atual vai em tinta escura com sublinhado; as outras, em cinza. */
@@ -344,10 +339,10 @@ img { max-width: 100%; }
 @media (max-width: 720px) {
   :root { --gutter: 24px; }
 
-  .site-header { padding-block: 20px; }
+  .site-header { padding-block: 16px; }
   .page > .wrap { gap: 36px; }
   .facts__row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  .brand { font-size: 12px; }
+  .brand img { height: 38px; }
 
   .page { padding-top: 40px; }
 

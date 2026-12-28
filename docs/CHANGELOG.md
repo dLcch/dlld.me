@@ -7,6 +7,16 @@
 
 O que mudou por aqui, versão a versão. A versão do rodapé é sempre a mais recente desta lista.
 
+## v0.7 — 28 de dezembro de 2026
+
+O site ganhou o meu logo.
+
+- O logo entra no cabeçalho, no lugar do texto "dlld.me", e no ícone da
+  aba do navegador
+- Quem salva o site na tela inicial do celular vê o logo como ícone
+- O link compartilhado mostra um cartão com o logo e o meu nome, em vez
+  da foto
+
 ## v0.6 — 28 de dezembro de 2026
 
 Esta semana, na página Agora: <https://dlld.me/now/>.
