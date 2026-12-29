@@ -11,6 +11,8 @@
 
 ## Esta semana — que passa
 
+Será que é possível começar a ensinar um bebê de 8 meses a lidar com a frustração? Será que é saudável para o desenvolvimento dele deixar que ele sinta a frustração, enquanto eu seguro ele no colo com paciência e tranquilidade?
+
 ## Rotina — que se repete
 
 Em desenvolvimento.
