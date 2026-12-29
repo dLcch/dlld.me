@@ -14,8 +14,8 @@ Antes de tudo: trabalhe no clone da nuvem (ver "Conteúdo do Agora" no `CLAUDE.m
 
 ## Assunto
 
-Assunto é o que ele está pensando, sem link. Vai na prosa de "Esta semana" em `content/now.md`, sem rótulo, nas palavras dele: corrija só erro de digitação e gramática, porque a escrita é treino dele. Se já houver um assunto lá, pergunte se o novo substitui ou se soma. Não vence sozinho. Se o mesmo assunto estiver na página há mais de três semanas, lembre uma vez que ele pode virar texto do Blog.
+Assunto é o que ele está pensando, sem link. Rode `bin/assunto "..."`, que grava em `content/now-assuntos.md` com a data de hoje e vence em 7 dias, como os links. Nas palavras dele: corrija só erro de digitação e gramática, porque a escrita é treino dele. Assuntos se somam na página. O que venceu fica no arquivo: não apague. Se ele voltar a um assunto que já está lá, diga quando apareceu antes e lembre que pode virar texto do Blog.
 
 ## Fechar
 
-Commite e envie seguindo "Conteúdo do Agora" no `CLAUDE.md`. Só `content/now-links.md` ou `content/now.md` entra no commit. Exemplo: `now: adiciona um link`. Responda com a linha que entrou e até quando fica no ar.
+Commite e envie seguindo "Conteúdo do Agora" no `CLAUDE.md`. Só `content/now-links.md` ou `content/now-assuntos.md` entra no commit. Exemplo: `now: adiciona um link`. Responda com a linha que entrou e até quando fica no ar.

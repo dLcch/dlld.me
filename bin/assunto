@@ -1,0 +1,42 @@
+#!/usr/bin/env python3
+"""
+bin/assunto — acrescenta um assunto à página Agora (/now).
+
+    bin/assunto "Será que..."
+
+Grava em content/now-assuntos.md, no topo da lista, uma linha com a data de
+hoje; o assunto vale por 7 dias na página e continua no arquivo depois disso.
+Só usa a biblioteca padrão.
+"""
+
+import re
+import sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+ASSUNTOS = Path(__file__).resolve().parent.parent / "content" / "now-assuntos.md"
+CABECALHO = """<!-- Assuntos da página Agora (/now), mais recente primeiro. Mantido por
+     bin/assunto; cada um vale 7 dias a partir da data. O que venceu sai da
+     página, mas fica aqui: não apagar. Formato da linha:
+     - AAAA-MM-DD · texto -->
+
+"""
+HOJE = datetime.now(timezone(timedelta(hours=-3))).date()  # São Paulo
+
+
+def main():
+    assunto = re.sub(r"\s+", " ", " ".join(sys.argv[1:])).strip()
+    if not assunto:
+        sys.exit('uso: bin/assunto "o que está na cabeça"')
+    texto = ASSUNTOS.read_text(encoding="utf-8") if ASSUNTOS.exists() else CABECALHO
+    if f" · {assunto}\n" in texto:
+        sys.exit("bin/assunto: esse assunto já está na lista")
+    linha = f"- {HOJE.isoformat()} · {assunto}"
+    m = re.search(r"^- \d{4}-", texto, flags=re.M)
+    pos = m.start() if m else len(texto)
+    ASSUNTOS.write_text(texto[:pos] + linha + "\n" + texto[pos:], encoding="utf-8")
+    print(f"{linha}\nno ar até {(HOJE + timedelta(days=7)).strftime('%d/%m/%Y')}")
+
+
+if __name__ == "__main__":
+    main()

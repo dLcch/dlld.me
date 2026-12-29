@@ -1,8 +1,9 @@
 <!-- Página Agora (https://dlld.me/now/), gerada no deploy por bin/build.
      Seções, nesta ordem: Esta semana, Rotina, Objetivo, Responsabilidade.
      O que vem depois do travessão no título é o subtítulo. Seção sem
-     conteúdo não entra. Em "Esta semana", o texto é o assunto; fotos e
-     links entram sozinhos. A data do topo vem do git.
+     conteúdo não entra. "Esta semana" fica sem texto aqui: fotos, links
+     (now-links.md) e assuntos (now-assuntos.md) entram sozinhos e vencem
+     em 7 dias. A data do topo vem do git.
      Texto aprovado pelo Diego em 28/12/2026: são as palavras dele; não
      polir sem ele pedir.
      Fora da página: metas e pilotos do Dr Paws, renda. -->
@@ -10,8 +11,6 @@
 # Agora
 
 ## Esta semana — que passa
-
-Será que é possível começar a ensinar um bebê de 8 meses a lidar com a frustração? Será que é saudável para o desenvolvimento dele deixar que ele sinta a frustração, enquanto eu seguro ele no colo com paciência e tranquilidade?
 
 ## Rotina — que se repete
 

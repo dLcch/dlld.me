@@ -209,3 +209,4 @@ O registro A do WebsiteBuilder da GoDaddy foi removido. Os registros NS, SOA,
 | 2026-12-28 | O logo substitui o texto "dlld.me" no cabeçalho, sozinho e em preto | O cubo aparece primeiro e as iniciais são descoberta; o texto ao lado as entrega. Em azul, pareceria link |
 | 2026-12-28 | O ícone da aba usa o desenho original, sem versão simplificada para 16px | Nesse tamanho as letras somem, mas o cubo ainda se reconhece |
 | 2026-12-28 | Cartão de compartilhamento com logo e nome, no lugar da foto e sem o endereço | O link compartilhado mostrava a foto crua; o endereço entregaria as iniciais ao lado do logo |
+| 2026-12-29 | Assunto também vence em 7 dias, com data própria em `content/now-assuntos.md` | O Diego quer a mesma regra dos links; como texto solto em `now.md`, não tinha data e ficaria para sempre |

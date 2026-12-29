@@ -151,13 +151,15 @@ def transformar_changelog(corpo):
 
 
 # A data do Agora é a do último commit nestas fontes, não a do site.
-FONTES_DO_AGORA = ["content/now.md", "content/now-links.md", "assets/img/now"]
+FONTES_DO_AGORA = ["content/now.md", "content/now-links.md", "content/now-assuntos.md", "assets/img/now"]
 
 
 FOTOS_WEB = "assets/img/now"
 LINKS_DO_AGORA = RAIZ / "content" / "now-links.md"
+ASSUNTOS_DO_AGORA = RAIZ / "content" / "now-assuntos.md"
 VALIDADE = timedelta(days=7)
 RE_LINK = re.compile(r"^- (\d{4}-\d{2}-\d{2}) · (\[.*\]\((\S+)\))(?: — (.*))?$")
+RE_ASSUNTO = re.compile(r"^- (\d{4}-\d{2}-\d{2}) · (.+)$")
 
 
 def hoje():
@@ -221,18 +223,28 @@ def montar_fotos():
             + "\n".join(itens) + "\n</ul>")
 
 
-def montar_links():
-    if not LINKS_DO_AGORA.exists():
-        return ""
-    texto = re.sub(r"<!--.*?-->", "", LINKS_DO_AGORA.read_text(encoding="utf-8"), flags=re.S)
-    itens = []
+def linhas_validas(arquivo, formato):
+    """As linhas datadas de um arquivo do Agora com até 7 dias: (dia, m)."""
+    if not arquivo.exists():
+        return
+    texto = re.sub(r"<!--.*?-->", "", arquivo.read_text(encoding="utf-8"), flags=re.S)
     for linha in filter(None, map(str.strip, texto.splitlines())):
-        m = RE_LINK.match(linha)
+        m = formato.match(linha)
         if not m:
-            sys.exit(f"bin/build: linha fora do formato em now-links.md: {linha}")
+            sys.exit(f"bin/build: linha fora do formato em {arquivo.name}: {linha}")
         dia = date.fromisoformat(m.group(1))
-        if not vale(dia):
-            continue
+        if vale(dia):
+            yield dia, m
+
+
+def montar_assuntos():
+    itens = [md_para_html(m.group(2)) for _, m in linhas_validas(ASSUNTOS_DO_AGORA, RE_ASSUNTO)]
+    return '<div class="prose">\n' + "\n".join(itens) + "\n</div>" if itens else ""
+
+
+def montar_links():
+    itens = []
+    for dia, m in linhas_validas(LINKS_DO_AGORA, RE_LINK):
         site = html.escape((urlsplit(m.group(3)).hostname or "").removeprefix("www."))
         frase = md_para_html(m.group(4)) + "\n" if m.group(4) else ""
         itens.append(
@@ -251,11 +263,11 @@ def rotulo(titulo):
 
 
 def montar_esta_semana(titulo, prosa):
-    """Fotos, depois os assuntos (a prosa de now.md), depois os links. Sem
-    nada disso, a seção não existe."""
+    """Fotos, depois os assuntos, depois os links. Sem nada disso, a seção
+    não existe. Texto solto em now.md não venceria, então o build recusa."""
     if prosa:
-        prosa = f'<div class="prose">\n{prosa}\n</div>'
-    partes = [p for p in (montar_fotos(), prosa, montar_links()) if p]
+        sys.exit("bin/build: \"Esta semana\" não leva texto em now.md; use bin/assunto")
+    partes = [p for p in (montar_fotos(), montar_assuntos(), montar_links()) if p]
     if not partes:
         return None
     return (f'<section class="sheet week">\n  {rotulo(titulo)}\n'

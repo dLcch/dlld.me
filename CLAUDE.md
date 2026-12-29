@@ -63,7 +63,7 @@ Consequências:
 
 Fotos, links e assuntos (`/foto`, `/link`) são commitados logo depois de processados, sem `/commit`, com o tipo `now`: `now: adiciona duas fotos`. Na sessão semanal do Agora, o Claude também faz o push.
 
-- Só entram no commit `assets/img/now/`, `content/now-links.md` e `content/now.md`. Template, CSS, build e docs seguem a regra normal.
+- Só entram no commit `assets/img/now/`, `content/now-links.md`, `content/now-assuntos.md` e `content/now.md`. Template, CSS, build e docs seguem a regra normal.
 - Antes do push, `git log origin/main..HEAD --oneline`: se houver qualquer commit que não seja `now:`, não envie; avise o Diego, porque o push publicaria trabalho dele junto.
 - O Mac não tem credencial de push. Processe, commite e envie a partir do clone do repositório na nuvem (`add_repo` com acesso `push`); depois atualize a pasta do Mac com `git pull --ff-only`.
 - Se o push falhar por falta de credencial, não contorne: diga que o commit está pronto para ele enviar.

@@ -17,6 +17,7 @@ assets/         css, imagens otimizadas e fontes que as páginas carregam
 bin/build       monta o site: copia as páginas, gera as de markdown, injeta versão e data
 bin/foto        prepara as fotos de media/inbox/ para o Agora (precisa de Pillow e pillow-heif)
 bin/link        acrescenta um link ao Agora
+bin/assunto     acrescenta um assunto ao Agora
 templates/      esqueleto HTML das páginas geradas (um por página)
 content/        a copy em markdown — fonte da verdade dos textos
 docs/           changelog (vira /changelog/ no ar), mapa de estrutura, branding, journal
@@ -53,7 +54,7 @@ A data que aparece localmente é a do último commit, não a de agora.
 ## Atualizar o Agora
 
 Fotos em `media/inbox/`, links e assuntos na conversa da sessão semanal; as
-skills `/foto` e `/link` fazem o resto. Fotos e links saem sozinhos depois de
+skills `/foto` e `/link` fazem o resto. Fotos, links e assuntos saem sozinhos depois de
 7 dias. É conteúdo, não versão. Para ver a página em outro dia:
 `DLLD_HOJE=2027-01-05 bin/build`.
 
