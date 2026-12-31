@@ -2,7 +2,7 @@
      bin/link; cada um vale 7 dias a partir da data. Formato da linha:
      - AAAA-MM-DD · [título](url) — frase -->
 
-- 2026-12-31 · [Desbloquear o Kindle e montar um servidor de livros antes de ler um livro](https://x.com/alexadelman/status/2138311042149298451) — Estava pensando neste assunto esses dias.
+- 2026-12-31 · [Desbloquear o Kindle e montar um servidor de livros antes de ler um livro](https://x.com/alexadelman/status/2138311042149298451) — Humm, é assim que faz, então… 🤔
 - 2026-12-31 · [Quem está pronto para um mundo pós-trabalho?](https://x.com/daveshapi/status/2138718515230024017) — Grandes nomes da IA já comentando sobre um futuro disruptivo.
 - 2026-12-31 · [Optimus Gen 3: tudo autônomo e sem teleoperação, segundo a Tesla](https://x.com/tesla/status/2138675713834365309) — Optimus jogando futebol 🤯 Quanto tempo para um humanoide ter a mesma destreza de um ser humano? Quanto tempo para um humanoide com a mesma destreza de um ser humano e com um LLM mais inteligente que o Einstein como cérebro?
 - 2026-12-31 · [Como ser um FDE (Forward Deployed Engineer): 2 dicas](https://x.com/notanprogrammer/status/2138042628369203589) — Não conhecia o FDE. Devo investigar e me aprofundar no tema.
